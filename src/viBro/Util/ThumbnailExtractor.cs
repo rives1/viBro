@@ -10,8 +10,11 @@ using System.Threading.Tasks;
 
 namespace ViBro.Util;
 
-/// <summary>Duration and start time of a file, as ffmpeg reports them.</summary>
-internal sealed record ProbeResult(double Duration, double Start);
+/// <summary>
+/// Duration and start time of a file, as ffmpeg reports them; 1.16.0: the format of its first video
+/// stream ("HEVC 1920×1080", as in the main window's status bar), null if ffmpeg shows none.
+/// </summary>
+internal sealed record ProbeResult(double Duration, double Start, string? Format = null);
 
 /// <summary>One gallery image: JPEG bytes and the time of the frame actually taken (keyframe).</summary>
 internal sealed record Thumbnail(byte[] Jpeg, double Seconds);
@@ -30,6 +33,9 @@ internal static class ThumbnailExtractor
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(30); // a share that stops answering
     private static readonly Regex DurationRx = new(@"Duration:\s*(\d+):(\d{2}):(\d{2}(?:\.\d+)?)", RegexOptions.CultureInvariant);
     private static readonly Regex StartRx = new(@"Duration:[^\r\n]*?start:\s*(-?\d+(?:\.\d+)?)", RegexOptions.CultureInvariant);
+    // 1.16.0: "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(...), 1920x1080 [SAR ...".
+    private static readonly Regex VideoStreamRx = new(@"Stream #\d+:\d+[^\r\n]*?: Video: ([A-Za-z0-9_]+)([^\r\n]*)", RegexOptions.CultureInvariant);
+    private static readonly Regex SizeRx = new(@"\b(\d{2,5})x(\d{2,5})\b", RegexOptions.CultureInvariant);
     private static readonly Regex PtsRx = new(@"pts_time:\s*(-?\d+(?:\.\d+)?)", RegexOptions.CultureInvariant);
     // "[Parsed_showinfo_5 @ 0x...] n:   0 pts: ... pts_time:120 ..." (first frame of each chain).
     private static readonly Regex StripPtsRx = new(@"Parsed_showinfo_(\d+)\s*@[^\]]*\]\s*n:\s*0\s[^\r\n]*?pts_time:\s*(-?\d+(?:\.\d+)?)", RegexOptions.CultureInvariant);
@@ -54,7 +60,24 @@ internal static class ThumbnailExtractor
         if (duration <= 0) return null;
         var s = StartRx.Match(stderr);
         double start = s.Success ? double.Parse(s.Groups[1].Value, c) : 0;
-        return new ProbeResult(duration, start);
+        return new ProbeResult(duration, start, ParseFormat(stderr));
+    }
+
+    /// <summary>
+    /// 1.16.0: codec and size of the first video stream that is not a cover picture, e.g. "HEVC 1920×1080"
+    /// (codec name in capitals, as the main window shows mpv's); the codec alone if no size is given.
+    /// </summary>
+    public static string? ParseFormat(string stderr)
+    {
+        foreach (Match m in VideoStreamRx.Matches(stderr))
+        {
+            string rest = m.Groups[2].Value;
+            if (rest.Contains("(attached pic)", StringComparison.Ordinal)) continue; // cover art in MP4 / MKV
+            string codec = m.Groups[1].Value.ToUpperInvariant();
+            var size = SizeRx.Match(rest);
+            return size.Success ? $"{codec} {size.Groups[1].Value}×{size.Groups[2].Value}" : codec;
+        }
+        return null;
     }
 
     /// <summary>First "pts_time:" of the showinfo filter; null if absent.</summary>

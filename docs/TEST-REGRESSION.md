@@ -27,11 +27,11 @@ Lista unica delle funzioni da riprovare prima di ogni rilascio (dalla 1.12.0, D-
 - [ ] Elimina (Canc / R, conferma; un file dal menu del video senza conferma; più file con conferma); Cestino in locale, definitiva in rete.
 - [ ] Rinomina (F2, un solo file); sposta (W / Shift+W) e copia (C / Shift+C) di uno e più file, con un conflitto (Keep both / Overwrite / Skip / Annulla) e un trasferimento lungo con avanzamento e annullamento.
 - [ ] Durante un'eliminazione o uno spostamento i file coinvolti non si caricano (avviso); dopo, viene caricato il video successivo.
-- [ ] Menu del tasto destro sul video: Delete, Move, Move to, Copy, Copy to.
+- [ ] Menu del tasto destro sul video: Delete, Move, Move to, Copy, Copy to; a schermo intero resta aperto anche vicino al bordo dello schermo.
 
 ## Estratto e gallerie
 - [ ] I / O / F9: estratto nella stessa cartella con conferma; marker sulla barra.
-- [ ] F10: galleria della cartella (5 immagini con il tempo dentro l'immagine), apertura e chiusura in dissolvenza (con gli *Effetti di animazione* di Windows attivi); posizione e dimensione delle gallerie ricordate; F12: galleria della selezione (10 immagini, strisce compatte, nome nel tooltip).
+- [ ] F10: galleria della cartella (5 immagini con il tempo dentro l'immagine, formato `HEVC 1920×1080` accanto al nome; in F12 nel tooltip), apertura e chiusura in dissolvenza (con gli *Effetti di animazione* di Windows attivi); posizione e dimensione delle gallerie ricordate; F12: galleria della selezione (10 immagini, strisce compatte, nome nel tooltip).
 - [ ] Nelle gallerie: riga del video caricato con bordo colorato (segue D / E, in dissolvenza); clic = carica, clic su immagine = carica a quel tempo, tasto destro = menu, Canc / F2 / W / C / Spazio / M sulla riga selezionata, frecce tra le righe, Esc chiude; le righe dei file eliminati o spostati spariscono.
 
 ## Tastiera e comandi

@@ -1050,6 +1050,7 @@ public partial class MainWindow : Window
     {
         if (!_isFullscreen) { _fullscreenBarTimer.Stop(); return; }
         if (TransportBar.IsMouseOver || TimeSlider.IsMouseCaptureWithin) return; // keep while in use
+        if (_openFileMenus > 0) return; // 1.16.0: not while the right-click menu is open (checked again at the next tick)
         _fullscreenBarTimer.Stop();
         SeekPanel.Visibility = Visibility.Hidden; // Hidden keeps the band's height
         HideCursor(); // 1.13.0: with the band, after 2 s without mouse movement

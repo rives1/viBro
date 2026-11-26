@@ -200,7 +200,11 @@ public partial class GalleryWindow : Window
             Ui(() => row.SetError("Cannot read: " + ex.Message));
             return false;
         }
-        Ui(() => row.Info = FormatTime(probe.Duration));
+        Ui(() =>
+        {
+            row.Info = FormatTime(probe.Duration);
+            row.Format = probe.Format; // 1.16.0
+        });
 
         double[] times = ThumbnailExtractor.Positions(probe.Duration, _percents);
         var images = new Thumbnail?[times.Length];
@@ -219,7 +223,7 @@ public partial class GalleryWindow : Window
                 for (int i = 0; i < times.Length; i++) images[i] = new Thumbnail(parts[i], seconds[i]);
                 var done = images.Select(t => t!).ToArray();
                 Ui(() => { for (int i = 0; i < done.Length; i++) row.Cells[i].SetImage(done[i]); });
-                GalleryCache.Put(key, new GalleryEntry(probe.Duration, done));
+                GalleryCache.Put(key, new GalleryEntry(probe.Duration, done, probe.Format));
                 return true;
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
@@ -249,7 +253,7 @@ public partial class GalleryWindow : Window
                 if (i == 0) ErrorLog.Write("gallery", $"No image from {row.Item.Name} at {times[i]:0.0} s: {ex.Message}");
             }
         }
-        if (all) GalleryCache.Put(key, new GalleryEntry(probe.Duration, images.Select(t => t!).ToArray()));
+        if (all) GalleryCache.Put(key, new GalleryEntry(probe.Duration, images.Select(t => t!).ToArray(), probe.Format));
         return all;
     }
 
@@ -534,11 +538,31 @@ internal sealed class GalleryRow : INotifyPropertyChanged
         {
             _info = value;
             PropertyChanged?.Invoke(this, new(nameof(Info)));
+            PropertyChanged?.Invoke(this, new(nameof(ToolTipText)));
         }
     }
 
+    private string? _format;
+
+    /// <summary>1.16.0: codec and size of the video ("HEVC 1920×1080"), shown after the name; empty until read.</summary>
+    public string? Format
+    {
+        get => _format;
+        set
+        {
+            _format = value;
+            PropertyChanged?.Invoke(this, new(nameof(Format)));
+            PropertyChanged?.Invoke(this, new(nameof(ToolTipText)));
+        }
+    }
+
+    /// <summary>1.16.0: tooltip of the compact strips (F12): "name · HEVC 1920×1080 · 15:02".</summary>
+    public string ToolTipText =>
+        string.Join("  ·  ", new[] { Name, Format, Info }.Where(t => !string.IsNullOrEmpty(t)));
+
     public void Apply(GalleryEntry entry)
     {
+        Format = entry.Format;
         Info = GalleryWindow.FormatTime(entry.Duration);
         for (int i = 0; i < Cells.Length && i < entry.Images.Length; i++) Cells[i].SetImage(entry.Images[i]);
     }
@@ -622,7 +646,7 @@ public sealed class AspectHeightConverter : IValueConverter
         => Binding.DoNothing;
 }
 
-internal sealed record GalleryEntry(double Duration, Thumbnail[] Images);
+internal sealed record GalleryEntry(double Duration, Thumbnail[] Images, string? Format = null);
 
 /// <summary>
 /// Images kept in memory while viBro runs (never on disk), so F10 on a folder seen before is

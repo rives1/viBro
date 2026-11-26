@@ -2,6 +2,17 @@
 
 Formato basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/); il progetto usa il [Semantic Versioning](https://semver.org/lang/it/).
 
+## [1.16.0] - non rilasciata
+
+Richieste dell'utente del 2026-11-26.
+
+### Corretto
+- **Menu del tasto destro sul video a schermo intero:** cliccando vicino al bordo dello schermo, dove il menu non entra e Windows lo sposta, il menu si chiudeva subito. Ora il menu si apre dopo che il rilascio del tasto destro è stato elaborato, e così anche il menu del tasto destro nelle gallerie.
+- A schermo intero, con il menu del tasto destro aperto, il puntatore non sparisce più dopo 2 s.
+
+### Aggiunto
+- **Galleria F10:** accanto al nome del file il formato del video, come nella barra di stato (`HEVC 1920×1080`); con un nome lungo si accorcia il nome, il formato resta. **Galleria F12:** il tooltip della striscia mostra nome, formato e durata. Il formato viene letto dalla stessa esecuzione di ffmpeg che legge la durata (nessun avvio in più) e resta nella memoria della galleria.
+
 ## [1.15.0] - 2026-11-12
 
 Filtro dell'elenco dei file, richiesto dall'utente il 2026-11-12.

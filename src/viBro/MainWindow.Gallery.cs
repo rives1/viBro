@@ -1,4 +1,5 @@
 using System;
+using System.Windows.Threading;
 using System.IO;
 using System.Linq;
 using System.Windows;
@@ -110,9 +111,13 @@ public partial class MainWindow
     /// </summary>
     internal void ShowGalleryFileMenu(string path, UIElement target)
     {
-        var menu = BuildFileMenu(1, action => RunOnGalleryFile(path, action));
-        menu.PlacementTarget = target;
-        menu.IsOpen = true;
+        // 1.16.0: opened after the right-button release, as on the video (D-086).
+        Dispatcher.BeginInvoke(DispatcherPriority.Background, () =>
+        {
+            var menu = BuildFileMenu(1, action => RunOnGalleryFile(path, action));
+            menu.PlacementTarget = target;
+            menu.IsOpen = true;
+        });
     }
 
     /// <summary>

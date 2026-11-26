@@ -243,14 +243,23 @@ public partial class MainWindow
         }
     }
 
-    private void ShowVideoMenu()
+    /// <summary>
+    /// 1.16.0: the menu opens after the right-button release has been fully handled, not inside it.
+    /// Opened inside it, the menu took the mouse capture while that release was still being delivered;
+    /// near the screen edge, where Windows moves the menu under the pointer, the release then reached
+    /// the menu and closed it at once (fullscreen, D-086).
+    /// </summary>
+    private void ShowVideoMenu() => Dispatcher.BeginInvoke(DispatcherPriority.Background, () =>
     {
         if (!IsActive) return;
         int count = SelectedVideos.Count;
         var menu = BuildFileMenu(count, run => run());
         menu.PlacementTarget = VideoHost;
         menu.IsOpen = true;
-    }
+    });
+
+    /// <summary>A file menu (video or gallery) is open: the fullscreen pointer is not hidden meanwhile (1.16.0).</summary>
+    private int _openFileMenus;
 
     /// <summary>
     /// Delete, Move..., Move to &lt;last&gt;, Copy..., Copy to &lt;last&gt; for <paramref name="count"/> selected
@@ -263,6 +272,10 @@ public partial class MainWindow
         bool canAct = !_fileOpBusy && count > 0;
         string files = count > 1 ? $" {count} files" : ""; // "Delete 3 files" with several selected (1.7.0)
         var menu = new ContextMenu { Placement = PlacementMode.MousePoint };
+        // 1.16.0: the pointer moves over the menu's own window, which the video hook does not see, so the
+        // fullscreen band would hide the pointer after 2 s with the menu still open.
+        menu.Opened += (_, _) => _openFileMenus++;
+        menu.Closed += (_, _) => _openFileMenus = Math.Max(0, _openFileMenus - 1);
         menu.Items.Add(CreateMenuItem("Delete" + files, "Del / R", canAct, () => runner(() => DeleteSelected(fromVideoMenu: true))));
         menu.Items.Add(CreateMenuItem("Move" + files + "...", "W", canAct, () => runner(() => MoveSelected(useLastDestination: false))));
         AddLastDestinationItem(menu, "Move" + files + " to ", _settings.LastMoveDestination, "Shift+W", canAct,

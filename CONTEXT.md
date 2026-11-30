@@ -1,13 +1,13 @@
 # CONTEXT — viBro: stato per riprendere il lavoro
 
-_Aggiornato: 2026-11-26 · branch `main` · ultima versione rilasciata **1.15.0** (tag `v1.15.0`) · **in prova: 1.16.0** (menu a schermo intero, formato in galleria, D-086)_
+_Aggiornato: 2026-11-30 · branch `main` · ultima versione rilasciata **1.15.0** (tag `v1.15.0`) · **in prova: 1.17.0** (eliminazione differita, D-087)_
 
 ## 1. Il progetto in breve
 **viBro** è un'applicazione desktop per Windows 11 x64 per sfogliare cartelle di video, vederli all'istante (caricamento **in pausa**, salti rapidi) e organizzarli (elimina, rinomina, sposta). È distribuita come un unico `viBro.exe` portabile, senza installazione né privilegi di amministratore. Tecnologie: C#/WPF su .NET 10 e libmpv. Licenza GPL-3.0-or-later. Specifica approvata in [SPEC.md](SPEC.md); decisioni D-001…D-086 in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 - Cartella sul PC dell'utente: il percorso è nel documento privato del progetto claude.ai, non nel repository pubblico (D-053). Il remote GitHub è `https://github.com/rives1/viBro`; il ramo locale ha commit e i tag `v0.3.0`, `v0.5.0` e `v0.6.0` forse non ancora pubblicati (`git push --follow-tags`), e il push lo fa l'utente.
 - Compilazione: `build.cmd`, che installa per l'utente il .NET SDK 10 in `.dotnet\`, scarica e verifica libmpv, pubblica `artifacts\publish\viBro.exe` e crea lo zip in `dist\`. `build\build.ps1 -Compress` produce la variante compressa in `artifacts\publish-compressed`. **Variante predefinita: EXE normale** (D-047: avvio 410 ms contro 575, ~70 MB di memoria in meno).
-- Versione: in un solo punto, `Directory.Build.props` (ora `1.16.0`). Appare nel titolo e nelle proprietà dell'EXE come `1.16.0+<commit>`. Autore e copyright: `rives1` (D-054).
+- Versione: in un solo punto, `Directory.Build.props` (ora `1.17.0`). Appare nel titolo e nelle proprietà dell'EXE. Autore e copyright: `rives1` (D-054).
 
 ## 2. Versioni
 | Versione | Contenuto | Stato |
@@ -35,6 +35,7 @@ _Aggiornato: 2026-11-26 · branch `main` · ultima versione rilasciata **1.15.0*
 | 1.14.0 | Dissolvenze (richiesta del 2026-11-12): contenuto delle gallerie in apertura e chiusura (200 ms, cornice nativa), bordo del video caricato in galleria (150 ms), righe tolte e nuove nell'elenco (150 ms); seguono gli *Effetti di animazione* di Windows, video mai animato né atteso (D-082) | ✔ tag `v1.14.0` (2026-11-12): tutte le prove superate, regressione compresa (D-083) |
 | 1.15.0 | Filtro dell'elenco (richiesta del 2026-11-12): casella sempre visibile, Ctrl+F, parole in AND, `.ext`, `>N`/`<N` (MB, K/M/G/T), debounce 200 ms, evidenziazione; D/E, rotella, video dopo elimina/sposta, Ctrl+A e F10 sui soli visibili; righe nascoste fuori dalla selezione; cartelle sempre visibili; svuotato al cambio cartella (D-084) | ✔ tag `v1.15.0` (2026-11-12): tutte le prove superate, regressione compresa (D-085) |
 | 1.16.0 | Richieste del 2026-11-26: menu del tasto destro aperto a rilascio concluso (si chiudeva subito vicino al bordo a schermo intero), puntatore visibile con il menu aperto, formato del video (`HEVC 1920×1080`) accanto al nome in F10 e nel tooltip di F12 (D-086) | **in prova:** codice e documentazione committati, compilazione verificata su Linux, `ParseFormat` provato su file reali; causa del menu dedotta dal codice, da confermare con `docs/TEST-PLAN-1.16.0.md` |
+| 1.17.0 | Contrassegno rosso con clic centrale sul video e conferma con conteggio e spazio per l'eliminazione in blocco (D-087) | **In prova**, build Windows x64 verificata |
 
 ## 3. Misure chiave (0.1.0, NAS con unità mappata, d3d11va)
 - Cambio video: mediana 140–500 ms sul NAS (MP4 più lenti per la lettura dell'indice; MKV 66–120 ms), ~38 ms in locale. viBro aggiunge pochi ms rispetto a mpv (verificato con il log di mpv).
@@ -44,7 +45,7 @@ _Aggiornato: 2026-11-26 · branch `main` · ultima versione rilasciata **1.15.0*
 - Memoria: 260–470 MB, stabile. I salti sui fotogrammi chiave per ±1/±5 s **non spostavano l'immagine** (GOP di 5–24 s): da qui la modalità mista (D-007).
 
 ## 4. Stato attuale e prossimo passo
-1. **1.16.0 in prova** (D-086): l'utente compila con `build.cmd` ed esegue [docs/TEST-PLAN-1.16.0.md](docs/TEST-PLAN-1.16.0.md) e [docs/TEST-REGRESSION.md](docs/TEST-REGRESSION.md). Punto incerto: la causa del menu che si chiudeva vicino al bordo è dedotta dal codice; se il menu si chiude ancora, il passo successivo è posizionarlo da codice in modo che non copra mai il puntatore. Dopo la conferma: chiusura (D-087, fotografia `docs/handover/CONTEXT-v1.16.0.md`, tag `v1.16.0`).
+1. **1.17.0 in prova** (D-087): contrassegni con il clic centrale e conferma per l'eliminazione in blocco. Eseguire [il piano 1.17.0](docs/TEST-PLAN-1.17.0.md), che include le prove 1.16.0 ancora aperte e la regressione. [Contesto della 1.17.0](docs/handover/CONTEXT-v1.17.0.md).
 2. 1.14.0 e 1.15.0 pubblicate (`main` allineato con `origin/main` il 2026-11-26). Facoltativo: i tempi Combined / Separate sul NAS da aggiungere a D-079. Nella cartella c'è un file dell'utente non versionato, `vibro Version features request.md`: non va aggiunto ai commit (usare `git add -u` più i file nuovi esplicitamente).
 3. Distribuzione solo come sorgente (D-052); EXE predefinito normale (D-047); autore `rives1` (D-054). `ffmpeg.exe` non è incluso né distribuito.
 4. Proposte non scelte finora: dissolvenza anche delle righe tolte dalle gallerie (D-082), annullare l'ultima operazione con Ctrl+Z (proposta del 2026-11-11), test automatici delle parti senza interfaccia eseguiti dal workflow (punto 1 della revisione del 2026-11-11), coda di copia/spostamento con pannello di avanzamento in basso (ritirata dall'utente il 2026-11-05; analisi in D-070).
@@ -75,4 +76,4 @@ _Aggiornato: 2026-11-26 · branch `main` · ultima versione rilasciata **1.15.0*
 - **Flusso per ogni versione:** domande, codice, compilazione e test su Linux, copia sul PC, documentazione (CHANGELOG, DECISIONS, CONTEXT, TEST-PLAN), commit; poi l'utente esegue `build.cmd` e il piano di prova; infine chiusura con data, fotografia `docs/handover/CONTEXT-vX.Y.Z.md` e tag.
 
 ## 8. Messaggio per riprendere in una nuova chat
-> Progetto viBro nella cartella del progetto sul mio PC. Leggi `CONTEXT.md`, `SPEC.md` e `docs/DECISIONS.md`. La 1.15.0 è rilasciata (tag `v1.15.0`); la 1.16.0 è in prova con `docs/TEST-PLAN-1.16.0.md`.
+> Progetto viBro nella cartella del progetto sul mio PC. Leggi `CONTEXT.md`, `SPEC.md` e `docs/DECISIONS.md`. La 1.17.0 è in prova con `docs/TEST-PLAN-1.17.0.md` e l'ultima versione rilasciata è la 1.15.0.

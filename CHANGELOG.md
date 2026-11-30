@@ -2,6 +2,12 @@
 
 Formato basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/); il progetto usa il [Semantic Versioning](https://semver.org/lang/it/).
 
+## [1.17.0] - non rilasciata
+
+### Aggiunto
+- **Eliminazione differita:** il clic centrale sul video, anche a schermo intero, marca la riga in rosso e carica il video successivo visibile conservando Play/Pause. Su un video già marcato rimuove il contrassegno.
+- **Delete marked files** nel menu del video chiede sempre conferma con il numero di file visibili contrassegnati e la loro dimensione totale. I file locali vanno nel Cestino, quelli di rete vengono eliminati definitivamente.
+
 ## [1.16.0] - non rilasciata
 
 Richieste dell'utente del 2026-11-26.

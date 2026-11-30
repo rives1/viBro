@@ -327,9 +327,10 @@ internal sealed class CommandsDialog : Window
         {
             ("Click", "Play / Pause"),
             ("Double click", "Enter / leave fullscreen"),
+            ("Middle click", "Mark the loaded video for deletion and load the next one, or unmark it"),
             ("Right click", s.ConfirmDeleteFromVideoMenu
-                ? "Menu: Delete, Move, Copy"
-                : "Menu: Delete (one file: no confirmation), Move, Copy"),
+                ? "Menu: Delete, Delete marked files, Move, Copy"
+                : "Menu: Delete (one file: no confirmation), Delete marked files (always confirm), Move, Copy"),
             ("Right button + drag", "Move in the video (full width = full length)"),
             ("Wheel", "Back / forward " + AppSettings.FormatSeconds(s.SeekWheelSeconds) + " (also when viBro is not in front)"),
             ("Right button + wheel", "Next (up) / previous (down) video, no menu"),

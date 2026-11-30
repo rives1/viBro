@@ -33,6 +33,8 @@ internal static class ThemeManager
     public const string ForegroundKey = "ViBro.Foreground";
     public const string BackgroundKey = "ViBro.Background";
     public const string PanelKey = "ViBro.Panel";
+    public const string DeleteMarkBackgroundKey = "ViBro.DeleteMarkBackground";
+    public const string DeleteMarkForegroundKey = "ViBro.DeleteMarkForeground";
 
     /// <summary>
     /// Fluent styles each control, but its text colour for plain text comes from an implicit Window
@@ -53,6 +55,8 @@ internal static class ThemeManager
         res[ForegroundKey] = Frozen(dark ? Color.FromRgb(0xFF, 0xFF, 0xFF) : Color.FromRgb(0x1A, 0x1A, 0x1A));
         res[BackgroundKey] = Frozen(dark ? Color.FromRgb(0x20, 0x20, 0x20) : Color.FromRgb(0xF3, 0xF3, 0xF3));
         res[PanelKey] = Frozen(dark ? Color.FromRgb(0x2B, 0x2B, 0x2B) : Color.FromRgb(0xE6, 0xE6, 0xE6));
+        res[DeleteMarkBackgroundKey] = Frozen(dark ? Color.FromRgb(0x60, 0x25, 0x2A) : Color.FromRgb(0xFF, 0xDD, 0xDF));
+        res[DeleteMarkForegroundKey] = Frozen(dark ? Color.FromRgb(0xFF, 0xB4, 0xBB) : Color.FromRgb(0x93, 0x1D, 0x25));
 
 #pragma warning disable WPF0001 // ThemeMode is marked experimental in WPF
         Application.Current.ThemeMode = choice switch

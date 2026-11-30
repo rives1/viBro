@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -69,6 +70,13 @@ public partial class MainWindow
             case NativeMethods.WM_LBUTTONDOWN:
             case NativeMethods.WM_LBUTTONDBLCLK:
                 OnVideoClick(unchecked((uint)msg.time), msg.pt_x, msg.pt_y);
+                break;
+
+            case NativeMethods.WM_MBUTTONDOWN:
+            case NativeMethods.WM_MBUTTONDBLCLK:
+                if (!_rightDown && IsActive && !ComponentDispatcher.IsThreadModal
+                    && IsPointOverVideo(msg.pt_x, msg.pt_y))
+                    ToggleCurrentDeleteMark();
                 break;
 
             case NativeMethods.WM_RBUTTONUP:
@@ -254,6 +262,9 @@ public partial class MainWindow
         if (!IsActive) return;
         int count = SelectedVideos.Count;
         var menu = BuildFileMenu(count, run => run());
+        int markedCount = ShownVideos.Count(i => i.IsMarkedForDeletion);
+        string markedLabel = markedCount == 0 ? "Delete marked files" : $"Delete marked files ({markedCount})";
+        menu.Items.Insert(1, CreateMenuItem(markedLabel, "", !_fileOpBusy && markedCount > 0, DeleteMarked));
         menu.PlacementTarget = VideoHost;
         menu.IsOpen = true;
     });

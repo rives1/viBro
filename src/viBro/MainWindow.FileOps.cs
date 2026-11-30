@@ -21,6 +21,7 @@ public partial class MainWindow
     private const int MaxNamesShown = 8;
 
     private bool _fileOpBusy;
+    private readonly HashSet<string> _markedForDeletion = new(StringComparer.OrdinalIgnoreCase);
     // 1.12.0: files being deleted or moved; they are not loaded until the operation ends (a file opened
     // by the player meanwhile would make its own deletion, or the removal of a moved source, fail).
     private readonly HashSet<string> _busyPaths = new(StringComparer.OrdinalIgnoreCase);
@@ -90,9 +91,37 @@ public partial class MainWindow
     private async void DeleteSelected(bool fromVideoMenu)
     {
         var items = SelectedVideos;
+        bool confirm = !fromVideoMenu || items.Count != 1 || _settings.ConfirmDeleteFromVideoMenu;
+        await DeleteItemsAsync(items, confirm);
+    }
+
+    private void ToggleCurrentDeleteMark()
+    {
+        if (_fileOpBusy || _currentItem is not { IsVideo: true } item
+            || !ReferenceEquals(item, _loadingItem) || !_items.Contains(item)) return;
+
+        if (_markedForDeletion.Remove(item.FullPath))
+        {
+            item.IsMarkedForDeletion = false;
+            SetStatus($"Unmarked {item.Name}");
+            return;
+        }
+
+        _markedForDeletion.Add(item.FullPath);
+        item.IsMarkedForDeletion = true;
+        SelectRelative(+1);
+        if (ReferenceEquals(_loadingItem, item)) SetStatus($"Marked {item.Name} for deletion");
+    }
+
+    private async void DeleteMarked()
+    {
+        await DeleteItemsAsync(ShownVideos.Where(i => i.IsMarkedForDeletion).ToList(), confirm: true, marked: true);
+    }
+
+    private async Task DeleteItemsAsync(List<VideoItem> items, bool confirm, bool marked = false)
+    {
         if (_fileOpBusy || items.Count == 0) return;
         int n = items.Count;
-        bool confirm = !(fromVideoMenu && n == 1 && !_settings.ConfirmDeleteFromVideoMenu);
 
         bool network = FileOps.IsNetworkPath(items[0].FullPath); // all in the current folder
         string text = n == 1
@@ -107,6 +136,12 @@ public partial class MainWindow
         string title = n == 1
             ? (network ? "Delete permanently" : "Delete file")
             : (network ? $"Delete {n} files permanently" : $"Delete {n} files");
+        if (marked)
+        {
+            title = network ? "Delete marked files permanently" : "Delete marked files";
+            string size = VideoItem.FormatSize(items.Sum(i => i.Size));
+            text = $"{FilesText(n)} marked for deletion ({size} total)\n\n" + text;
+        }
         // viBro's own dialog, opened next to the mouse pointer (a MessageBox cannot be positioned).
         if (confirm && !DeleteConfirmDialog.Ask(this, title, text, warning: network)) return;
 
@@ -488,8 +523,9 @@ public partial class MainWindow
     /// </summary>
     private async Task<(VideoItem? Released, double Position)> ReleaseIfLoadedAsync(List<VideoItem> items)
     {
-        var loaded = _currentItem ?? _loadingItem;
-        if (loaded == null || !items.Contains(loaded)) return (null, 0);
+        var loaded = items.Find(i => StringComparer.OrdinalIgnoreCase.Equals(i.FullPath, _loadingItem?.FullPath))
+                  ?? items.Find(i => StringComparer.OrdinalIgnoreCase.Equals(i.FullPath, _currentItem?.FullPath));
+        if (loaded == null) return (null, 0);
         double position = _player?.TimePos ?? 0;
         await ReleaseAsync(loaded);
         return (loaded, position);
@@ -519,6 +555,11 @@ public partial class MainWindow
 
     private void ReplaceItem(VideoItem oldItem, VideoItem newItem)
     {
+        if (_markedForDeletion.Remove(oldItem.FullPath))
+        {
+            _markedForDeletion.Add(newItem.FullPath);
+            newItem.IsMarkedForDeletion = true;
+        }
         var list = new List<VideoItem>(_items);
         int i = list.IndexOf(oldItem);
         if (i >= 0) list[i] = newItem;
@@ -571,6 +612,7 @@ public partial class MainWindow
 
         if (gone.Count > 0)
         {
+            foreach (var item in removed) _markedForDeletion.Remove(item.FullPath);
             foreach (var g in OpenGalleries) g.RemoveVideos(removed.Select(i => i.FullPath)); // their rows leave the galleries too
             _suppressSelectionLoad = true;
             try
@@ -586,7 +628,7 @@ public partial class MainWindow
             UpdateFolderSummary();
         }
 
-        if (released != null && !gone.Contains(released))
+        if (released != null && !gone.Contains(released) && _items.Contains(released))
         {
             SelectOnly(released);
             ReloadItem(released, position); // shows _lastOpMessage when loaded

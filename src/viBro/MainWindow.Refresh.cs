@@ -90,6 +90,8 @@ public partial class MainWindow
 
         var scroller = FindDescendant<ScrollViewer>(FileList);
         double offset = scroller?.VerticalOffset ?? 0;
+        foreach (var item in gone)
+            if (item.IsVideo) _markedForDeletion.Remove(item.FullPath);
         SetItems(merged, keepSelection: true); // sorted with the current column; the selection is kept
         ClearFadedRows(faded);
         if (scroller != null)

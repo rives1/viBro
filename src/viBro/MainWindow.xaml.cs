@@ -356,6 +356,8 @@ public partial class MainWindow : Window
             // 1.15.0: another folder opens with an empty filter (the same folder keeps it).
             if (!string.Equals(_currentFolder, path, StringComparison.OrdinalIgnoreCase)) ClearFilter();
             _currentFolder = path;
+            foreach (var item in items)
+                item.IsMarkedForDeletion = item.IsVideo && _markedForDeletion.Contains(item.FullPath);
             SetItems(items, keepSelection: false);
             int videos = 0, folders = 0;
             foreach (var it in items)
@@ -819,7 +821,8 @@ public partial class MainWindow : Window
 
         bool isMouse = msg.message is NativeMethods.WM_MOUSEMOVE or NativeMethods.WM_LBUTTONDOWN
                                    or NativeMethods.WM_LBUTTONDBLCLK or NativeMethods.WM_RBUTTONDOWN
-                                   or NativeMethods.WM_RBUTTONUP;
+                                   or NativeMethods.WM_RBUTTONUP or NativeMethods.WM_MBUTTONDOWN
+                                   or NativeMethods.WM_MBUTTONDBLCLK;
         if (!isKey && !isMouse) return;
 
         IntPtr host = VideoHost.Handle;
@@ -1086,6 +1089,14 @@ public partial class MainWindow : Window
         // Compact rows (~24 px). Fluent uses a 40 px minimum and a 2 px gap under each row.
         listItem.Setters.Add(new Setter(MinHeightProperty, CompactRowHeight));
         listItem.Setters.Add(new Setter(MarginProperty, new Thickness(0)));
+        var marked = new DataTrigger
+        {
+            Binding = new System.Windows.Data.Binding(nameof(VideoItem.IsMarkedForDeletion)),
+            Value = true,
+        };
+        marked.Setters.Add(new Setter(BackgroundProperty, new DynamicResourceExtension(ThemeManager.DeleteMarkBackgroundKey)));
+        marked.Setters.Add(new Setter(ForegroundProperty, new DynamicResourceExtension(ThemeManager.DeleteMarkForegroundKey)));
+        listItem.Triggers.Add(marked);
         FileList.ItemContainerStyle = listItem;
 
         var treeItem = new Style(typeof(TreeViewItem), TryFindResource(typeof(TreeViewItem)) as Style);

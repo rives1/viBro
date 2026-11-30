@@ -13,6 +13,8 @@ internal static class NativeMethods
     public const int WM_LBUTTONDBLCLK = 0x0203;
     public const int WM_RBUTTONDOWN = 0x0204;
     public const int WM_RBUTTONUP = 0x0205;
+    public const int WM_MBUTTONDOWN = 0x0207;
+    public const int WM_MBUTTONDBLCLK = 0x0209;
     public const int MK_RBUTTON = 0x0002;
     public const int WM_MOUSEWHEEL = 0x020A;
     public const int WHEEL_DELTA = 120;

@@ -25,6 +25,18 @@ internal sealed class VideoItem : System.ComponentModel.INotifyPropertyChanged
     /// <summary>The file loaded in the player (independent of the list selection).</summary>
     public bool IsCurrent => _isCurrent;
 
+    private bool _isMarkedForDeletion;
+    public bool IsMarkedForDeletion
+    {
+        get => _isMarkedForDeletion;
+        set
+        {
+            if (_isMarkedForDeletion == value) return;
+            _isMarkedForDeletion = value;
+            PropertyChanged?.Invoke(this, new(nameof(IsMarkedForDeletion)));
+        }
+    }
+
     /// <summary>Play glyph while playing, pause glyph while paused, empty when not loaded.</summary>
     public string StateGlyph => !_isCurrent ? "" : _isPaused ? PauseGlyph : PlayGlyph;
 

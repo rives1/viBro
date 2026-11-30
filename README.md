@@ -4,11 +4,13 @@ viBro is a desktop application for Windows 11 x64 to browse folders of videos, v
 
 Technology: C#/WPF (.NET 10) for the interface, [libmpv](https://mpv.io) for decoding and playback. The program ships as a single portable `viBro.exe`.
 
-> **Status: 1.16.0 in test** (right-click menu near the screen edge in fullscreen, video format in the galleries); **1.15.0 released** (filter of the file list). Version 1.0.0 was the first complete and verified version. Version 0.1.0 validated the technology on SSD and NAS. The road to 1.0.0 is described in [SPEC.md](SPEC.md) (in Italian).
+> **Status: 1.17.0 in test** (mark videos and delete them together). Latest release: **1.15.0**. See [SPEC.md](SPEC.md) for the version history in Italian.
 >
 > Italian version of this file: [README.it.md](README.it.md).
 
 ## Features
+
+- **Mark for deletion (1.17.0):** Middle-click the video in windowed or fullscreen mode to turn its row red and load the next visible video, keeping play/pause. Middle-click a marked video to unmark it and stay on it. Marks last for the session and survive F5. In the video's right-click menu, **Delete marked files** always asks for confirmation with the file count and total size. It acts on marked videos visible in the current folder.
 
 - A single self-contained EXE: no installation, no administrator rights, no codecs to install.
 - Path bar: local folders, mapped drives and UNC paths (`\\server\share`). Folders open in the background, so an unreachable share never blocks the interface.

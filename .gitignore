@@ -25,5 +25,8 @@ samples/
 *.ts
 viBro-metrics*.csv
 
+# The user's private notes on the versions (never in the public repository)
+vibro Version features request.md
+
 # Local Claude Code settings
 .claude/settings.local.json

@@ -27,7 +27,8 @@ Lista unica delle funzioni da riprovare prima di ogni rilascio (dalla 1.12.0, D-
 - [ ] Elimina (Canc / R, conferma; un file dal menu del video senza conferma; più file con conferma); Cestino in locale, definitiva in rete.
 - [ ] Rinomina (F2, un solo file); sposta (W / Shift+W) e copia (C / Shift+C) di uno e più file, con un conflitto (Keep both / Overwrite / Skip / Annulla) e un trasferimento lungo con avanzamento e annullamento.
 - [ ] Durante un'eliminazione o uno spostamento i file coinvolti non si caricano (avviso); dopo, viene caricato il video successivo.
-- [ ] Menu del tasto destro sul video: Delete, Move, Move to, Copy, Copy to; a schermo intero resta aperto anche vicino al bordo dello schermo.
+- [ ] Menu del tasto destro sul video: Delete, Delete marked files, Move, Move to, Copy, Copy to; a schermo intero resta aperto anche vicino al bordo dello schermo.
+- [ ] Clic centrale sul video (anche a schermo intero): riga rossa e video successivo; di nuovo sul video contrassegnato: segno tolto. *Delete marked files* chiede conferma con numero e dimensione dei soli contrassegnati visibili.
 
 ## Estratto e gallerie
 - [ ] I / O / F9: estratto nella stessa cartella con conferma; marker sulla barra.

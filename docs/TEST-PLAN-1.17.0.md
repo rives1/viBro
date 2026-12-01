@@ -1,6 +1,8 @@
 # Piano di prova 1.17.0
 
-Usare copie di almeno tre video di dimensioni diverse. Verificare che il titolo riporti `viBro 1.17.0`.
+Prove delle novità della 1.17.0 (D-087), le prove ancora aperte della 1.16.0 e la regressione completa di [TEST-REGRESSION.md](TEST-REGRESSION.md). Il piano passa alla versione successiva finché tutte le prove non sono confermate.
+
+Compilare con `build.cmd`. Usare copie di almeno tre video di dimensioni diverse. Verificare che il titolo riporti `viBro 1.17.0`.
 
 - [ ] In finestra, caricare un video in pausa e fare clic centrale sull'immagine. La riga diventa rossa e il prossimo video visibile si carica in pausa.
 - [ ] Ripetere a schermo intero con un video in riproduzione. Il prossimo video si avvia e la riga precedente risulta rossa quando si torna in finestra.

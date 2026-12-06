@@ -897,6 +897,7 @@ public partial class MainWindow : Window
             case Command.MoveToLast: MoveSelected(useLastDestination: true); break;
             case Command.Copy: CopySelected(useLastDestination: false); break;
             case Command.CopyToLast: CopySelected(useLastDestination: true); break;
+            case Command.ToggleMark: ToggleCurrentDeleteMark(); break; // 1.18.0: the loaded video, as the middle click
 
             // Extract (1.5.0): markers on the loaded file, then the part between them.
             case Command.MarkIn: SetMarker(start: true); break;

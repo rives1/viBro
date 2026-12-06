@@ -4,13 +4,13 @@ viBro is a desktop application for Windows 11 x64 to browse folders of videos, v
 
 Technology: C#/WPF (.NET 10) for the interface, [libmpv](https://mpv.io) for decoding and playback. The program ships as a single portable `viBro.exe`.
 
-> **Status: 1.17.0 in test** (mark videos and delete them together). Latest release: **1.15.0**. See [SPEC.md](SPEC.md) for the version history in Italian.
+> **Status: 1.18.0 in test** (mark videos with the middle click or X and delete them together). Latest release: **1.15.0**. See [SPEC.md](SPEC.md) for the version history in Italian.
 >
 > Italian version of this file: [README.it.md](README.it.md).
 
 ## Features
 
-- **Mark for deletion (1.17.0):** Middle-click the video in windowed or fullscreen mode to turn its row red and load the next visible video, keeping play/pause. Middle-click a marked video to unmark it and stay on it. Marks last for the session and survive F5. In the video's right-click menu, **Delete marked files** always asks for confirmation with the file count and total size. It acts on marked videos visible in the current folder.
+- **Mark for deletion (1.17.0):** Middle-click the video in windowed or fullscreen mode to turn its row red and load the next visible video, keeping play/pause. Middle-click a marked video to unmark it and stay on it. Since 1.18.0 the X key does the same (`[Keys] ToggleMark`). Marks last for the session and survive F5. In the video's right-click menu, **Delete marked files** always asks for confirmation with the file count and total size. It acts on marked videos visible in the current folder.
 
 - A single self-contained EXE: no installation, no administrator rights, no codecs to install.
 - Path bar: local folders, mapped drives and UNC paths (`\\server\share`). Folders open in the background, so an unreachable share never blocks the interface.
@@ -96,6 +96,7 @@ The keys below are the defaults. Since 1.10.0 every keyboard shortcut of the mai
 | `Rename` | `F2` |  |
 | `Move / MoveToLast` | `W / Shift+W` |  |
 | `Copy / CopyToLast` | `C / Shift+C` |  |
+| `ToggleMark` | `X` | Mark / unmark the loaded video for deletion (1.18.0) |
 | `MarkIn / MarkOut` | `I / O` |  |
 | `Extract` | `F9` |  |
 | `Gallery` | `F10` |  |
@@ -128,6 +129,7 @@ The keys below are the defaults. Since 1.10.0 every keyboard shortcut of the mai
 | Shift + W | Move to the last destination used | 0.3.0 |
 | C | Choose a destination folder and copy the selected file(s) (same rules as moving; the originals stay) | 0.6.0 (several 1.7.0) |
 | Shift + C | Copy to the last copy destination (separate from the move destination) | 0.6.0 |
+| X | Mark the loaded video for deletion and load the next one, or unmark it (as the middle click) | 1.18.0 |
 | I / O | Set the start / end marker of an extract at the current position (status bar; also over the video in fullscreen) | 1.5.0 |
 | F9 | Save the part between I and O as a new file in the same folder, `name-extract-yyMMdd-HHmm.ext` (e.g. `clip.mp4` → `clip-extract-261104-1445.mp4`; `-2`, `-3` … if it exists). Needs `ffmpeg.exe` next to `viBro.exe` | 1.5.0 |
 | F10 | Gallery of the folder's videos in a separate window (Esc closes it). Needs `ffmpeg.exe` next to `viBro.exe` | 1.6.0 |

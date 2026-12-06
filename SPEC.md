@@ -209,6 +209,7 @@ Versione	Obiettivo
 1.15.0	Filtro dell'elenco (Ctrl+F): nome, estensione e dimensione, evidenziazione; D / E, Ctrl+A e F10 sui soli video visibili (rilasciata il 2026-11-12)
 1.16.0	Menu del tasto destro a schermo intero vicino al bordo; formato del video (codec e risoluzione) nelle gallerie (in prova)
 1.17.0	Clic centrale sul video in finestra e a schermo intero: contrassegno di eliminazione, riga rossa e passaggio al prossimo video visibile. Su un video già contrassegnato rimuove il segno e resta sullo stesso video. Il menu del video elimina, previa conferma con conteggio e spazio totale, i video contrassegnati visibili nella cartella corrente (in prova, insieme alla 1.16.0)
+1.18.0	Tasto X (configurabile, [Keys] ToggleMark) per il contrassegno della 1.17.0 (in prova, insieme alla 1.16.0 e alla 1.17.0)
 1.1.0	(confluita nella 1.2.0) Controlli sotto il video, rotella per spostarsi nel video a finestra normale, icona della barra del percorso, cursore all’inizio nella rinomina
 
 

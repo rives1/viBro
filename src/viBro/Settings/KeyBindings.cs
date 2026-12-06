@@ -12,7 +12,7 @@ internal enum Command
     SeekBackLong, SeekForwardLong, SeekBackVeryLong, SeekForwardVeryLong,
     PlayPause, PreviousVideo, NextVideo, Mute, VolumeUp, VolumeDown, Fullscreen, ExitFullscreen,
     FocusPath, Filter, ParentFolder, SelectAll, Refresh, OpenFolder, OpenWithDefaultApp,
-    Delete, Rename, Move, MoveToLast, Copy, CopyToLast,
+    Delete, Rename, Move, MoveToLast, Copy, CopyToLast, ToggleMark,
     MarkIn, MarkOut, Extract, Gallery, SelectionGallery, Commands, Close,
 }
 
@@ -68,6 +68,7 @@ internal sealed class KeyBindings
         new(Command.MoveToLast, "Shift+W", false),
         new(Command.Copy, "C", false),
         new(Command.CopyToLast, "Shift+C", false),
+        new(Command.ToggleMark, "X", false), // 1.18.0: as the middle click on the video (1.17.0)
         new(Command.MarkIn, "I", false),
         new(Command.MarkOut, "O", false),
         new(Command.Extract, "F9", false),

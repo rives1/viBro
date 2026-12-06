@@ -303,6 +303,7 @@ internal sealed class CommandsDialog : Window
             (s.Keys.Display(Command.Rename), "Rename the file (one file selected)"),
             (s.Keys.DisplayPair(Command.Move, Command.MoveToLast), "Move the selected file(s) to a folder / to the last move folder"),
             (s.Keys.DisplayPair(Command.Copy, Command.CopyToLast), "Copy the selected file(s) to a folder / to the last copy folder"),
+            (s.Keys.Display(Command.ToggleMark), "Mark the loaded video for deletion and load the next one, or unmark it (as the middle click)"),
             (s.Keys.Display(Command.SelectAll), "Select all the videos of the folder"),
             (s.Keys.DisplayPair(Command.MarkIn, Command.MarkOut), "Start / end marker for the extract (one file selected)"),
             (s.Keys.Display(Command.Extract), FfmpegExtractor.IsAvailable

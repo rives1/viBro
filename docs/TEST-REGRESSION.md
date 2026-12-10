@@ -6,6 +6,7 @@ Lista unica delle funzioni da riprovare prima di ogni rilascio (dalla 1.12.0, D-
 - [ ] Avvio: titolo `viBro x.y.z (…)`, nessun video caricato, ultima cartella riaperta, tema e finestra come alla chiusura.
 - [ ] `viBro.ini` riscritto alla chiusura; un valore non valido dà un avviso nella barra di stato e il predefinito.
 - [ ] Tema Light / Dark con il pulsante; le finestre (dialoghi, gallerie) seguono il tema.
+- [ ] Pulsante *Aa*: un font e una dimensione scelti si applicano a elenco e albero, restano dopo il cambio di tema e dopo il riavvio; *(Default)* / *Default* tornano a quelli del tema.
 
 ## Cartelle ed elenco
 - [ ] Albero: unità e cartelle, apertura progressiva; una condivisione irraggiungibile non blocca.

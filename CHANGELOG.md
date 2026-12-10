@@ -2,6 +2,13 @@
 
 Formato basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/); il progetto usa il [Semantic Versioning](https://semver.org/lang/it/).
 
+## [1.20.0] - non rilasciata
+
+Richiesta dell'utente del 2026-12-10.
+
+### Aggiunto
+- **Font delle liste:** pulsante *Aa* accanto a *Theme* che apre la finestra *Font of the lists*: un font e una dimensione unici per l'elenco dei file e l'albero delle cartelle (intestazioni delle colonne comprese). Elenco dei font installati con casella di filtro e voce *(Default)*, dimensione da 6 a 48 (scelta o scritta) o *Default*, riga di anteprima; ogni modifica si vede subito nelle liste, *Cancel* / Esc ripristina. Le righe si adattano all'altezza del testo. Salvato in `[Appearance] ListFont` / `ListFontSize` di `viBro.ini` (vuoti = font e dimensione del tema); un font non più installato dà un avviso all'avvio e il predefinito.
+
 ## [1.19.0] - non rilasciata
 
 Richiesta dell'utente del 2026-12-10.

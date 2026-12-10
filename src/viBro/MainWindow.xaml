@@ -17,6 +17,10 @@
             <!-- Icon buttons (Segoe Fluent Icons, built into Windows 11; MDL2 Assets as fallback). -->
             <Button x:Name="ThemeButton" DockPanel.Dock="Right" Content="&#xE706;" Margin="4,0,0,0" Width="36"
                     FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Padding="0,4" Focusable="False" Click="ThemeButton_Click" />
+            <!-- 1.20.0: font of the file list and folder tree. -->
+            <Button x:Name="FontButton" DockPanel.Dock="Right" Content="&#xE8D2;" Margin="4,0,0,0" Width="36"
+                    FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Padding="0,4" Focusable="False" Click="FontButton_Click"
+                    ToolTip="Font of the file list and the folder tree" />
             <Button x:Name="BrowseButton" DockPanel.Dock="Right" Content="&#xE838;" Margin="4,0,0,0" Width="36"
                     FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Padding="0,4" Focusable="False" Click="BrowseButton_Click"
                     ToolTip="Browse for a folder" />

@@ -1,5 +1,7 @@
 using System;
+using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
@@ -355,6 +357,145 @@ internal sealed class JoinDialog : Window
             return;
         }
         ResultName = stem + _extension;
+        DialogResult = true;
+    }
+}
+
+/// <summary>
+/// 1.20.0: font and size of the file list and the folder tree. The installed fonts (filter box above),
+/// "(Default)" = the theme's font; size from the list or typed (6 – 48), "Default" = the theme's size.
+/// Every change is shown at once in the lists; Cancel / Esc restores the previous font.
+/// </summary>
+internal sealed class FontDialog : Window
+{
+    private const string DefaultEntry = "(Default)";
+    private const string DefaultSize = "Default";
+    private static readonly double[] Sizes = { 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24 };
+
+    private readonly ListBox _fonts;
+    private readonly TextBox _filter;
+    private readonly ComboBox _size;
+    private readonly TextBlock _preview, _error;
+    private readonly Action<string?, double?> _onChange;
+    private readonly System.Collections.Generic.List<string> _all;
+    private bool _ready;
+
+    public string? ResultFamily { get; private set; }
+    public double? ResultSize { get; private set; }
+
+    public FontDialog(Window owner, string? family, double? size, Action<string?, double?> onChange)
+    {
+        DialogStyle.Apply(this, owner, "Font of the lists");
+        _onChange = onChange;
+        _all = Fonts.SystemFontFamilies.Select(f => f.Source).Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(n => n, StringComparer.CurrentCultureIgnoreCase).ToList();
+
+        var panel = new StackPanel { Margin = new Thickness(12) };
+        panel.Children.Add(new TextBlock { Text = "Font of the file list and the folder tree:", Margin = new Thickness(0, 0, 0, 4) });
+        _filter = new TextBox { Padding = new Thickness(2), ToolTip = "Type to filter the fonts" };
+        panel.Children.Add(_filter);
+        _fonts = new ListBox { Height = 220, Margin = new Thickness(0, 4, 0, 0) };
+        VirtualizingPanel.SetIsVirtualizing(_fonts, true);
+        panel.Children.Add(_fonts);
+
+        var sizeRow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 10, 0, 0) };
+        sizeRow.Children.Add(new TextBlock { Text = "Size:", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) });
+        _size = new ComboBox { IsEditable = true, Width = 110 };
+        _size.Items.Add(DefaultSize);
+        foreach (double s in Sizes) _size.Items.Add(s.ToString("0.#", CultureInfo.CurrentCulture));
+        sizeRow.Children.Add(_size);
+        panel.Children.Add(sizeRow);
+
+        _preview = new TextBlock
+        {
+            Text = "Holiday 2026 - part 1.mp4    1.2 GB    10/12/2026 14:05",
+            Margin = new Thickness(0, 12, 0, 0),
+            TextTrimming = TextTrimming.CharacterEllipsis,
+        };
+        panel.Children.Add(_preview);
+        _error = new TextBlock { Foreground = Brushes.Firebrick, Margin = new Thickness(0, 6, 0, 0), Visibility = Visibility.Collapsed };
+        panel.Children.Add(_error);
+
+        var ok = new Button { Content = "OK", IsDefault = true };
+        var cancel = new Button { Content = "Cancel", IsCancel = true };
+        ok.Click += (_, _) => Confirm();
+        panel.Children.Add(DialogStyle.Buttons(ok, cancel));
+        Content = panel;
+
+        Fill(null);
+        _fonts.SelectedItem = family != null ? _all.FirstOrDefault(n => string.Equals(n, family, StringComparison.OrdinalIgnoreCase)) ?? DefaultEntry : DefaultEntry;
+        _size.Text = size is double v ? v.ToString("0.#", CultureInfo.CurrentCulture) : DefaultSize;
+
+        _filter.TextChanged += (_, _) => Fill(_filter.Text);
+        _fonts.SelectionChanged += (_, _) => Changed();
+        _size.SelectionChanged += (_, _) => Dispatcher.BeginInvoke(new Action(Changed)); // Text is updated after the event
+        _size.AddHandler(System.Windows.Controls.Primitives.TextBoxBase.TextChangedEvent, new TextChangedEventHandler((_, _) => Changed()));
+        Loaded += (_, _) =>
+        {
+            _ready = true;
+            _fonts.ScrollIntoView(_fonts.SelectedItem);
+            Changed();
+            _filter.Focus();
+        };
+    }
+
+    /// <summary>The fonts whose name contains the filter; "(Default)" always first; the selection is kept when still listed.</summary>
+    private void Fill(string? filter)
+    {
+        object? selected = _fonts.SelectedItem;
+        _fonts.Items.Clear();
+        _fonts.Items.Add(DefaultEntry);
+        foreach (string n in _all)
+            if (string.IsNullOrWhiteSpace(filter) || n.Contains(filter.Trim(), StringComparison.CurrentCultureIgnoreCase))
+                _fonts.Items.Add(n);
+        if (selected != null && _fonts.Items.Contains(selected)) _fonts.SelectedItem = selected;
+    }
+
+    private string? SelectedFamily => _fonts.SelectedItem is string n && n != DefaultEntry ? n : null;
+
+    /// <summary>Default, or a size from 6 to 48 (current culture or invariant); false if the text is not valid.</summary>
+    private bool TryReadSize(out double? size)
+    {
+        size = null;
+        string t = (_size.Text ?? "").Trim();
+        if (t.Length == 0 || string.Equals(t, DefaultSize, StringComparison.OrdinalIgnoreCase)) return true;
+        if ((double.TryParse(t, NumberStyles.Float, CultureInfo.CurrentCulture, out double v)
+             || double.TryParse(t, NumberStyles.Float, CultureInfo.InvariantCulture, out v))
+            && v >= AppSettings.MinListFontSize && v <= AppSettings.MaxListFontSize)
+        {
+            size = Math.Round(v, 1);
+            return true;
+        }
+        return false;
+    }
+
+    private void Changed()
+    {
+        if (!_ready) return;
+        string? family = SelectedFamily;
+        _preview.FontFamily = family != null ? new FontFamily(family) : Owner?.FontFamily ?? SystemFonts.MessageFontFamily;
+        if (!TryReadSize(out double? size))
+        {
+            _error.Text = $"Size: a number from {AppSettings.MinListFontSize:0} to {AppSettings.MaxListFontSize:0}, or Default.";
+            _error.Visibility = Visibility.Visible;
+            return;
+        }
+        _error.Visibility = Visibility.Collapsed;
+        if (size is double s) _preview.FontSize = s;
+        else _preview.ClearValue(FontSizeProperty);
+        _onChange(family, size); // live in the lists
+    }
+
+    private void Confirm()
+    {
+        if (!TryReadSize(out double? size))
+        {
+            Changed();
+            _size.Focus();
+            return;
+        }
+        ResultFamily = SelectedFamily;
+        ResultSize = size;
         DialogResult = true;
     }
 }

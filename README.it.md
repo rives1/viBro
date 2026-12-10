@@ -4,7 +4,7 @@ viBro è un'applicazione desktop per Windows 11 x64 che serve a esplorare cartel
 
 Tecnologie: C#/WPF (.NET 10) per l'interfaccia, [libmpv](https://mpv.io) per la decodifica e la riproduzione. Il programma si distribuisce come un unico `viBro.exe` portabile.
 
-> **Stato: 1.19.0 in prova** (unione dei video selezionati con F8; con 1.16.0–1.18.0, anch'esse in prova). Ultima versione rilasciata: **1.15.0**. La cronologia delle versioni è in [SPEC.md](SPEC.md).
+> **Stato: 1.20.0 in prova** (font delle liste; con 1.16.0–1.19.0, anch'esse in prova). Ultima versione rilasciata: **1.15.0**. La cronologia delle versioni è in [SPEC.md](SPEC.md).
 >
 > English version: [README.md](README.md).
 
@@ -40,6 +40,7 @@ Tecnologie: C#/WPF (.NET 10) per l'interfaccia, [libmpv](https://mpv.io) per la 
 - **Filtro** (1.15.0): una casella sopra l'elenco dei file (Ctrl+F). Parole separate da spazi, tutte richieste: `4K` (il nome la contiene, maiuscole indifferenti), `.mp4` (estensione; più estensioni sono alternative), `>1000`, `>1G`, `<500M` (dimensione; un numero senza unità è in MB, unità K, M, G, T in multipli di 1024 come la colonna Size). L'elenco segue 200 ms dopo l'ultimo tasto, in memoria; le parti trovate sono evidenziate. Invio o ↓ passano all'elenco, Esc svuota. Cartelle e `..` restano sempre. Con un filtro D / E, la rotella, il video caricato dopo elimina / sposta, Ctrl+A e la galleria F10 usano i soli video visibili, e le righe nascoste escono dalla selezione: elimina, sposta e copia non toccano mai un file che non si vede. Un'altra cartella si apre senza filtro; F5 lo conserva.
 - **Selezione multipla** (1.7.0): Ctrl + clic aggiunge o toglie un file, Shift + clic seleziona un intervallo, Ctrl+A seleziona tutti i video. Elimina, sposta e copia agiscono su tutti i video selezionati: una conferma, una destinazione, una finestra di avanzamento; i conflitti di nome si chiedono file per file, con "fai lo stesso per i conflitti successivi" e *Skip*. Il riquadro video carica il file appena cliccato. Rinomina (F2), Shift+Invio e l'estratto (I / O / F9) richiedono un solo video selezionato. Le frecce continuano a spostare il tempo, quindi la selezione si fa col mouse.
 
+- **Font delle liste** (1.20.0): il pulsante *Aa* accanto a *Theme* apre una finestra per scegliere un font e una dimensione per l'elenco dei file e l'albero delle cartelle (font installati con casella di filtro; dimensioni 6–48 o *Default*). Le modifiche si vedono subito nelle liste; *Cancel* ripristina il font precedente. Salvato in `viBro.ini`.
 - Temi Light/Dark (pulsante *Theme*), barra dei controlli (barra temporale, volume) sotto il video e sopra l'elenco dei file, fascia con la barra temporale sotto il video a schermo intero.
 - Icona della cartella davanti alla barra del percorso; pulsanti a icone per Play/Pause, Mute (indica lo stato), Browse e Theme.
 - Tempo sotto il puntatore sulla barra temporale; il file caricato è evidenziato nell'elenco (▶ in riproduzione, ❚❚ in pausa, nome in grassetto); la barra di stato mostra la posizione, es. `12 / 128 videos · 412.5 GB`.
@@ -70,6 +71,7 @@ Si trova accanto a `viBro.exe` e viene scritto alla chiusura. Va modificato solo
 | `[Diagnostics] MetricsLog` | `false` (dalla 1.12.0) | Registro delle misure `viBro-metrics.csv`; `false` = il file non viene creato né scritto |
 | `[Delete] ConfirmFromVideoMenu` | `false` | `false` = *Delete* nel menu del tasto destro sul video elimina un file senza conferma (anche in rete, dove è definitiva); più file chiedono sempre conferma. `true` = conferma sempre |
 | `[Appearance] Theme` | `System` | `Light`, `Dark`, oppure `System` (segue Windows finché non si sceglie con il pulsante *Theme*) |
+| `[Appearance] ListFont` / `ListFontSize` | vuoto | Font e dimensione (6–48) dell'elenco dei file e dell'albero delle cartelle; vuoto = quelli del tema. Un font non installato dà un avviso e il predefinito (1.20.0) |
 
 ## Scorciatoie da tastiera
 

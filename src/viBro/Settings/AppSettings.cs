@@ -46,6 +46,10 @@ internal sealed class AppSettings
 
     // [Appearance]
     public ThemeChoice Theme { get; set; } = ThemeChoice.System;
+    // 1.20.0: font of the file list and folder tree; null = the theme's font / size
+    public string? ListFont { get; set; }
+    public double? ListFontSize { get; set; }
+    public const double MinListFontSize = 6, MaxListFontSize = 48;
 
     // [Window]
     public double? WindowLeft { get; set; }
@@ -143,6 +147,8 @@ internal sealed class AppSettings
             Warnings.Add($"{FileName} was written by a newer viBro (schema {LoadedSchemaVersion}); unknown settings are kept.");
 
         Theme = (ThemeChoice)ReadEnumWord("Appearance", "Theme", new[] { "System", "Light", "Dark" }, (int)Theme);
+        ListFont = ReadString("Appearance", "ListFont")?.Trim();
+        ListFontSize = ReadNullableDouble("Appearance", "ListFontSize", MinListFontSize, MaxListFontSize);
 
         WindowLeft = ReadNullableDouble("Window", "Left", -100000, 100000);
         WindowTop = ReadNullableDouble("Window", "Top", -100000, 100000);
@@ -245,6 +251,8 @@ internal sealed class AppSettings
         _ini.Set("viBro", "SchemaVersion", Math.Max(LoadedSchemaVersion, CurrentSchemaVersion).ToString(c));
 
         _ini.Set("Appearance", "Theme", Theme.ToString());
+        _ini.Set("Appearance", "ListFont", ListFont ?? ""); // empty = the theme's font
+        _ini.Set("Appearance", "ListFontSize", ListFontSize is double fs ? D(fs) : "");
 
         if (WindowLeft is double l) _ini.Set("Window", "Left", D(l));
         if (WindowTop is double t) _ini.Set("Window", "Top", D(t));

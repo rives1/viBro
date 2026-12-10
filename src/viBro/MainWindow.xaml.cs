@@ -79,6 +79,7 @@ public partial class MainWindow : Window
 
         InitializeComponent();
         ThemeManager.AttachWindow(this);
+        InitListFont(); // 1.20.0, before the item styles that use it
         ApplyItemStyles();
         PathIcon.Source = TreeIcons.Folder; // decorative, as in the tree
         SliderDrag.Enable(TimeSlider);
@@ -1091,6 +1092,7 @@ public partial class MainWindow : Window
         // Compact rows (~24 px). Fluent uses a 40 px minimum and a 2 px gap under each row.
         listItem.Setters.Add(new Setter(MinHeightProperty, CompactRowHeight));
         listItem.Setters.Add(new Setter(MarginProperty, new Thickness(0)));
+        AddListFontSetters(listItem); // 1.20.0
         var marked = new DataTrigger
         {
             Binding = new System.Windows.Data.Binding(nameof(VideoItem.IsMarkedForDeletion)),
@@ -1106,6 +1108,7 @@ public partial class MainWindow : Window
         // (applied twice by its template, which reuses Margin on the inner border).
         treeItem.Setters.Add(new Setter(PaddingProperty, new Thickness(4, 2.5, 4, 2.5)));
         treeItem.Setters.Add(new Setter(MarginProperty, new Thickness(0)));
+        AddListFontSetters(treeItem); // 1.20.0
         treeItem.Setters.Add(new Setter(TreeViewItem.IsExpandedProperty,
             new System.Windows.Data.Binding(nameof(FolderNode.IsExpanded)) { Mode = System.Windows.Data.BindingMode.TwoWay }));
         treeItem.Setters.Add(new Setter(TreeViewItem.IsSelectedProperty,

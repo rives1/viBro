@@ -4,7 +4,7 @@ viBro is a desktop application for Windows 11 x64 to browse folders of videos, v
 
 Technology: C#/WPF (.NET 10) for the interface, [libmpv](https://mpv.io) for decoding and playback. The program ships as a single portable `viBro.exe`.
 
-> **Status: 1.19.0 in test** (join the selected videos with F8; with 1.16.0–1.18.0, also in test). Latest release: **1.15.0**. See [SPEC.md](SPEC.md) for the version history in Italian.
+> **Status: 1.20.0 in test** (font of the lists; with 1.16.0–1.19.0, also in test). Latest release: **1.15.0**. See [SPEC.md](SPEC.md) for the version history in Italian.
 >
 > Italian version of this file: [README.it.md](README.it.md).
 
@@ -38,6 +38,7 @@ Technology: C#/WPF (.NET 10) for the interface, [libmpv](https://mpv.io) for dec
 - **Fades** (1.14.0): the galleries fade in when they open and out when they close (200 ms; the window frame stays native); the border of the loaded video moves between gallery rows with a short fade; rows of deleted, moved or vanished files fade out of the list, new rows (F5, extract) fade in. Video loading never waits for them, and with Windows *Animation effects* off (Settings › Accessibility › Visual effects) nothing is animated.
 - **Filter** (1.15.0): a box above the file list (Ctrl+F). Words separated by spaces, all required: `4K` (name contains, case-insensitive), `.mp4` (extension; several are alternatives), `>1000`, `>1G`, `<500M` (size; a bare number is in MB, units K, M, G, T in multiples of 1024 like the Size column). The list follows 200 ms after the last key, in memory; the matched parts are highlighted. Enter or Down go to the list, Esc clears. Folders and `..` always stay. With a filter, D / E, the wheel, the video loaded after delete / move, Ctrl+A and the F10 gallery use the visible videos only, and hidden rows leave the selection: delete, move and copy never touch a file you cannot see. Another folder opens with an empty filter; F5 keeps it.
 - **Multiple selection** (1.7.0): Ctrl + click adds or removes a file, Shift + click selects a range, Ctrl+A selects all the videos. Delete, move and copy act on all the selected videos: one confirmation, one destination, one progress window; name conflicts are asked file by file, with "do the same for the next conflicts" and *Skip*. The video area loads the file just clicked. Rename (F2), Shift+Enter and the extract (I / O / F9) need a single selected video. The arrow keys keep seeking, so the selection is made with the mouse.
+- **Font of the lists** (1.20.0): the *Aa* button next to *Theme* opens a window to choose one font and one size for the file list and the folder tree (installed fonts with a filter box; sizes 6–48 or *Default*). Changes show at once in the lists; *Cancel* restores the previous font. Saved in `viBro.ini`.
 - Light/Dark themes (*Theme* button), control bar (timeline, volume) below the video and above the file list, a timeline band below the video in fullscreen.
 - Folder icon in front of the path bar; icon buttons for Play/Pause, Mute (shows the state), Browse and Theme.
 - Time under the pointer on the timeline; the loaded file is marked in the list (▶ playing, ❚❚ paused, bold name); the status bar shows the position, e.g. `12 / 128 videos · 412.5 GB`.
@@ -68,6 +69,7 @@ It sits next to `viBro.exe` and is written when the program closes. Edit it only
 | `[Diagnostics] MetricsLog` | `false` (since 1.12.0) | Measurement log `viBro-metrics.csv`; `false` = the file is not created or written |
 | `[Delete] ConfirmFromVideoMenu` | `false` | `false` = *Delete* in the video's right-click menu deletes one file without confirmation (also on the network, where it is permanent); several files are always confirmed. `true` = always confirm |
 | `[Appearance] Theme` | `System` | `Light`, `Dark`, or `System` (follows Windows until a theme is chosen with the *Theme* button) |
+| `[Appearance] ListFont` / `ListFontSize` | empty | Font and size (6–48) of the file list and folder tree; empty = the theme's. A font that is not installed gives a warning and the default (1.20.0) |
 
 ## Keyboard shortcuts
 

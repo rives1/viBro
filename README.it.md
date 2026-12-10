@@ -4,7 +4,7 @@ viBro è un'applicazione desktop per Windows 11 x64 che serve a esplorare cartel
 
 Tecnologie: C#/WPF (.NET 10) per l'interfaccia, [libmpv](https://mpv.io) per la decodifica e la riproduzione. Il programma si distribuisce come un unico `viBro.exe` portabile.
 
-> **Stato: 1.18.0 in prova** (contrassegno con il clic centrale o X ed eliminazione in blocco). Ultima versione rilasciata: **1.15.0**. La cronologia delle versioni è in [SPEC.md](SPEC.md).
+> **Stato: 1.19.0 in prova** (unione dei video selezionati con F8; con 1.16.0–1.18.0, anch'esse in prova). Ultima versione rilasciata: **1.15.0**. La cronologia delle versioni è in [SPEC.md](SPEC.md).
 >
 > English version: [README.md](README.md).
 
@@ -24,6 +24,7 @@ Tecnologie: C#/WPF (.NET 10) per l'interfaccia, [libmpv](https://mpv.io) per la 
 - Eliminazione, rinomina e spostamento dei file, con conferme, avanzamento e annullamento.
 - **Contrassegno per l'eliminazione (1.17.0):** clic centrale sul video, anche a schermo intero, per colorare la riga di rosso e caricare il prossimo video visibile nello stesso stato Play/Pause. Un clic centrale su un video già contrassegnato toglie il segno e lascia caricato il video. Dalla 1.18.0 il tasto X fa lo stesso (`[Keys] ToggleMark`). I contrassegni durano per la sessione e restano dopo F5. **Delete marked files** nel menu del video agisce sui soli contrassegnati visibili nella cartella corrente e chiede sempre conferma mostrando il numero dei file e lo spazio totale.
 - **Estratto di una parte del video** (1.5.0): I e O segnano inizio e fine, F9 scrive la parte in un nuovo file nella stessa cartella. Usa un `ffmpeg.exe` messo dall'utente accanto a `viBro.exe` (non incluso; senza, la funzione è disattivata). Nessuna ricodifica (rapido, qualità originale): l'estratto parte dal fotogramma chiave al marker di inizio o prima, anche diversi secondi prima; la fine è vicina al marker di fine. I marker compaiono sulla barra temporale (I verde, O rosso, fascia gialla tra i due) e un messaggio conferma l'estratto a fine procedura.
+- **Unione di video** (1.19.0): selezionare due o più video con Ctrl + clic, nell'ordine in cui vanno uniti, e premere F8. viBro controlla con `ffmpeg.exe` che tutti i file abbiano lo stesso formato (codec video, profilo, formato dei pixel e dimensione; codec audio, frequenza e canali): l'unione avviene senza ricodifica, quindi file diversi vengono rifiutati indicando il primo che differisce. Una conferma elenca i video in ordine con la durata totale e permette di modificare il nome del nuovo file, proposto come nome del primo video selezionato + `+new-` + la data come `aaaaMMgg` (es. `clip.mp4` → `clip+new-20261210.mp4`; `-2`, `-3` … se esiste già). Il nuovo file viene scritto nella stessa cartella con l'estensione del primo video e compare nell'elenco; gli originali non cambiano. Sottotitoli e copertine non vengono riportati. Richiede `ffmpeg.exe` accanto a `viBro.exe`.
 - **Galleria** (1.6.0; menu del tasto destro 1.8.0): F10 apre una finestra separata con una riga per ogni video della cartella e 5 immagini prese alle stesse percentuali della durata di ciascun video (predefinite 10, 30, 50, 70, 90 %). Un clic su una riga seleziona e carica quel video nella finestra principale; un clic su un'immagine lo carica al tempo dell'immagine. Usa lo stesso `ffmpeg.exe` dell'estratto. Le immagini sono i fotogrammi chiave più vicini a quelle posizioni (rapide, anche sul NAS), create in background partendo dalle righe visibili, tenute solo in memoria (nulla su disco) e riusate finché viBro resta aperto. La galleria resta sulla cartella in cui è stata aperta; F10 di nuovo ne crea una nuova. Il tasto destro su una riga o un'immagine (1.8.0) seleziona e carica quel video e apre lo stesso menu del video (Delete, Move, Copy); le righe dei file eliminati o spostati escono dalla galleria.
 - **Galleria della selezione** (1.11.0): F12 apre una galleria dei soli video selezionati nell'elenco, con 10 immagini per video (10 %, 20 % … 90 % e 99 % della durata, `[SelectionGallery] PositionsPercent`) in strisce compatte: senza tempi né riga del nome (il nome è nel tooltip). Clic e menu del tasto destro come nella galleria. Può restare aperta insieme alla galleria F10. Dalla 1.16.0 le righe di F10 mostrano il formato del video dopo il nome (`HEVC 1920×1080`, come nella barra di stato) e il tooltip di F12 nome, formato e durata.
 - **Tastiera nelle gallerie** (1.12.0): con una riga selezionata, i tasti di elimina (con conferma), rinomina, sposta, copia, Play/Pause e Mute agiscono su quel video; frecce e PgUp/PgDn si spostano tra le righe.
@@ -101,6 +102,7 @@ I tasti qui sotto sono quelli predefiniti. Dalla 1.10.0 ogni scorciatoia da tast
 | `ToggleMark` | `X` | Contrassegna / toglie il contrassegno del video caricato (1.18.0) |
 | `MarkIn / MarkOut` | `I / O` |  |
 | `Extract` | `F9` |  |
+| `Join` | `F8` | Unisce i video selezionati (1.19.0) |
 | `Gallery` | `F10` |  |
 | `SelectionGallery` | `F12` |  |
 | `Commands` | `Ctrl+F2` |  |
@@ -134,6 +136,7 @@ I tasti qui sotto sono quelli predefiniti. Dalla 1.10.0 ogni scorciatoia da tast
 | X | Contrassegna per l'eliminazione il video caricato e carica il successivo, oppure toglie il contrassegno (come il clic centrale) | 1.18.0 |
 | I / O | Marker di inizio / fine dell'estratto nella posizione corrente (barra di stato; a schermo intero anche sopra il video) | 1.5.0 |
 | F9 | Salva la parte tra I e O come nuovo file nella stessa cartella, `nome-extract-aaMMgg-OOmm.ext` (es. `clip.mp4` → `clip-extract-261104-1445.mp4`; `-2`, `-3` … se esiste già). Richiede `ffmpeg.exe` accanto a `viBro.exe` | 1.5.0 |
+| F8 | Unisce i video selezionati (due o più, nell'ordine di selezione) in un nuovo file nella stessa cartella, `primo+new-aaaaMMgg.ext`, con conferma del nome. Stesso formato richiesto, nessuna ricodifica. Richiede `ffmpeg.exe` accanto a `viBro.exe` | 1.19.0 |
 | F10 | Galleria dei video della cartella in una finestra separata (Esc la chiude). Richiede `ffmpeg.exe` accanto a `viBro.exe` | 1.6.0 |
 | F12 | Galleria dei video selezionati (strisce compatte, 10 immagini ciascuna). Richiede `ffmpeg.exe` | 1.11.0 |
 | Ctrl + F2 | Mostra la finestra dei comandi (tastiera e mouse) | 1.2.0 |

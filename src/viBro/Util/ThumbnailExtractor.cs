@@ -166,6 +166,13 @@ internal static class ThumbnailExtractor
         return ParseProbe(stderr) ?? throw new IOException(LastLine(stderr) ?? "duration unknown");
     }
 
+    /// <summary>1.19.0: ffmpeg's banner of the file (stderr), for the checks of the join (F8).</summary>
+    public static async Task<string> ProbeTextAsync(string source, CancellationToken ct)
+    {
+        var (_, stderr, _) = await RunAsync(ProbeArguments(source), ct);
+        return stderr;
+    }
+
     /// <summary>Earlier positions tried when no image comes (1.12.0): see <see cref="GrabNearAsync"/>.</summary>
     private static readonly double[] RetryEarlierBy = { 10, 30 };
 

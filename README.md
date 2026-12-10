@@ -4,7 +4,7 @@ viBro is a desktop application for Windows 11 x64 to browse folders of videos, v
 
 Technology: C#/WPF (.NET 10) for the interface, [libmpv](https://mpv.io) for decoding and playback. The program ships as a single portable `viBro.exe`.
 
-> **Status: 1.18.0 in test** (mark videos with the middle click or X and delete them together). Latest release: **1.15.0**. See [SPEC.md](SPEC.md) for the version history in Italian.
+> **Status: 1.19.0 in test** (join the selected videos with F8; with 1.16.0–1.18.0, also in test). Latest release: **1.15.0**. See [SPEC.md](SPEC.md) for the version history in Italian.
 >
 > Italian version of this file: [README.it.md](README.it.md).
 
@@ -23,6 +23,7 @@ Technology: C#/WPF (.NET 10) for the interface, [libmpv](https://mpv.io) for dec
 - Sorting by Name, Size, Date modified; three resizable panes; settings in `viBro.ini`.
 - Delete, rename, move and copy files, with confirmations, progress and cancellation.
 - **Extract a part of a video** (1.5.0): I and O mark start and end, F9 writes the part to a new file in the same folder. It uses an `ffmpeg.exe` that you put next to `viBro.exe` (not included; without it the function is disabled). No re-encoding (fast, original quality): the extract starts at the keyframe at or before the start marker, which can be several seconds earlier; the end is close to the end marker. The markers appear on the timeline (green I, red O, yellow band between them) and a message confirms the extract when it is done.
+- **Join videos** (1.19.0): select two or more videos with Ctrl + click, in the order you want them joined, and press F8. viBro checks with `ffmpeg.exe` that all the files have the same format (video codec, profile, pixel format and size; audio codec, sample rate and channels): joining is done without re-encoding, so files that differ are refused, naming the first one that differs. A confirmation lists the videos in order with the total duration and lets you edit the name of the new file, proposed as the first selected video's name + `+new-` + the date as `yyyyMMdd` (e.g. `clip.mp4` → `clip+new-20261210.mp4`; `-2`, `-3` … if it exists). The new file is written in the same folder with the first video's extension and appears in the list; the originals are not changed. Subtitles and cover pictures are not carried over. Needs `ffmpeg.exe` next to `viBro.exe`.
 - **Gallery** (1.6.0; right-click menu 1.8.0): F10 opens a separate window with one row per video of the folder and 5 images taken at the same percentages of each video's duration (10, 30, 50, 70, 90 % by default). Clicking a row selects and loads that video in the main window; clicking an image loads it at the image's time. It uses the same `ffmpeg.exe` as the extract. The images are the keyframes nearest to those positions (fast, also on a NAS), made in the background starting from the rows on screen, kept in memory only (nothing written to disk) and reused while viBro stays open. The gallery keeps the folder it was opened on; F10 again makes a new one. Right click on a row or an image (1.8.0) selects and loads that video and opens the same menu as on the video (Delete, Move, Copy); rows of deleted or moved files leave the gallery.
 - **Selection gallery** (1.11.0): F12 opens a gallery of the videos selected in the list only, with 10 images per video (10 %, 20 % … 90 % and 99 % of the duration, `[SelectionGallery] PositionsPercent`) in compact strips: no times, no name line (the name is in the tooltip). Clicks and right-click menu as in the gallery. It can stay open together with the F10 gallery. Since 1.16.0 the F10 rows show the video format after the name (`HEVC 1920×1080`, as in the status bar) and the F12 tooltip shows name, format and duration.
 - **Keyboard in the galleries** (1.12.0): with a row selected, the keys of delete (with confirmation), rename, move, copy, play/pause and mute act on that video; arrows and Page Up/Down move between rows.
@@ -99,6 +100,7 @@ The keys below are the defaults. Since 1.10.0 every keyboard shortcut of the mai
 | `ToggleMark` | `X` | Mark / unmark the loaded video for deletion (1.18.0) |
 | `MarkIn / MarkOut` | `I / O` |  |
 | `Extract` | `F9` |  |
+| `Join` | `F8` | Join the selected videos (1.19.0) |
 | `Gallery` | `F10` |  |
 | `SelectionGallery` | `F12` |  |
 | `Commands` | `Ctrl+F2` |  |
@@ -132,6 +134,7 @@ The keys below are the defaults. Since 1.10.0 every keyboard shortcut of the mai
 | X | Mark the loaded video for deletion and load the next one, or unmark it (as the middle click) | 1.18.0 |
 | I / O | Set the start / end marker of an extract at the current position (status bar; also over the video in fullscreen) | 1.5.0 |
 | F9 | Save the part between I and O as a new file in the same folder, `name-extract-yyMMdd-HHmm.ext` (e.g. `clip.mp4` → `clip-extract-261104-1445.mp4`; `-2`, `-3` … if it exists). Needs `ffmpeg.exe` next to `viBro.exe` | 1.5.0 |
+| F8 | Join the selected videos (two or more, in the order they were selected) into a new file in the same folder, `first+new-yyyyMMdd.ext`, name confirmed first. Same format required, no re-encoding. Needs `ffmpeg.exe` next to `viBro.exe` | 1.19.0 |
 | F10 | Gallery of the folder's videos in a separate window (Esc closes it). Needs `ffmpeg.exe` next to `viBro.exe` | 1.6.0 |
 | F12 | Gallery of the selected videos (compact strips, 10 images each). Needs `ffmpeg.exe` | 1.11.0 |
 | Ctrl + F2 | Show the commands window (keyboard and mouse) | 1.2.0 |

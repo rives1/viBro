@@ -13,7 +13,7 @@ internal enum Command
     PlayPause, PreviousVideo, NextVideo, Mute, VolumeUp, VolumeDown, Fullscreen, ExitFullscreen,
     FocusPath, Filter, ParentFolder, SelectAll, Refresh, OpenFolder, OpenWithDefaultApp,
     Delete, Rename, Move, MoveToLast, Copy, CopyToLast, ToggleMark,
-    MarkIn, MarkOut, Extract, Gallery, SelectionGallery, Commands, Close,
+    MarkIn, MarkOut, Extract, Join, Gallery, SelectionGallery, Commands, Close,
 }
 
 /// <summary>A key with its exact modifiers (Ctrl, Alt, Shift; the Windows key is not used).</summary>
@@ -72,6 +72,7 @@ internal sealed class KeyBindings
         new(Command.MarkIn, "I", false),
         new(Command.MarkOut, "O", false),
         new(Command.Extract, "F9", false),
+        new(Command.Join, "F8", false), // 1.19.0: the selected videos into one file
         new(Command.Gallery, "F10", false),
         new(Command.SelectionGallery, "F12", false), // 1.11.0
         new(Command.Commands, "Ctrl+F2", false),

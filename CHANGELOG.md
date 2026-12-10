@@ -2,6 +2,13 @@
 
 Formato basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/); il progetto usa il [Semantic Versioning](https://semver.org/lang/it/).
 
+## [1.19.0] - non rilasciata
+
+Richiesta dell'utente del 2026-12-10.
+
+### Aggiunto
+- **Unione di video (F8):** i video selezionati (almeno due) vengono uniti in un nuovo file nella stessa cartella, nell'ordine in cui sono stati selezionati (Ctrl + clic). Senza ricodifica: viBro controlla prima con `ffmpeg.exe` che tutti i file abbiano lo stesso formato e, se no, rifiuta indicando il primo file diverso. Una conferma mostra i video in ordine, la durata totale e il nome del nuovo file, modificabile: predefinito il nome del primo video selezionato + `+new-` + la data `aaaaMMgg` (`clip+new-20261210.mp4`; `-2`, `-3` … se esiste già). Avanzamento con annullamento; il file compare nell'elenco; gli originali non cambiano. Configurabile in `[Keys] Join`; elencato in Ctrl+F2.
+
 ## [1.18.0] - non rilasciata
 
 ### Aggiunto

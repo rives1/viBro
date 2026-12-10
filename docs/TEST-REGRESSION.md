@@ -32,6 +32,7 @@ Lista unica delle funzioni da riprovare prima di ogni rilascio (dalla 1.12.0, D-
 
 ## Estratto e gallerie
 - [ ] I / O / F9: estratto nella stessa cartella con conferma; marker sulla barra.
+- [ ] F8 con due o tre video dello stesso formato selezionati con Ctrl + clic: conferma con i video in ordine di selezione e nome `primo+new-aaaaMMgg`; il nuovo file compare nell'elenco e si riproduce per intero. Con un video di formato diverso: rifiuto con il nome del file.
 - [ ] F10: galleria della cartella (5 immagini con il tempo dentro l'immagine, formato `HEVC 1920×1080` accanto al nome; in F12 nel tooltip), apertura e chiusura in dissolvenza (con gli *Effetti di animazione* di Windows attivi); posizione e dimensione delle gallerie ricordate; F12: galleria della selezione (10 immagini, strisce compatte, nome nel tooltip).
 - [ ] Nelle gallerie: riga del video caricato con bordo colorato (segue D / E, in dissolvenza); clic = carica, clic su immagine = carica a quel tempo, tasto destro = menu, Canc / F2 / W / C / Spazio / M sulla riga selezionata, frecce tra le righe, Esc chiude; le righe dei file eliminati o spostati spariscono.
 

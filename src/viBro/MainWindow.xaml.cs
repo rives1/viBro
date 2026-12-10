@@ -903,6 +903,7 @@ public partial class MainWindow : Window
             case Command.MarkIn: SetMarker(start: true); break;
             case Command.MarkOut: SetMarker(start: false); break;
             case Command.Extract: ExtractMarked(); break;
+            case Command.Join: JoinSelected(); break; // 1.19.0
 
             // F10 by default, a system key: handled here so Windows does not enter menu mode.
             case Command.Gallery: Dispatcher.BeginInvoke(new Action(OpenGallery)); break; // after this key message

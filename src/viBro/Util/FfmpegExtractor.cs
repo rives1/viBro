@@ -68,7 +68,16 @@ internal static class FfmpegExtractor
     /// Runs ffmpeg and waits for it. Progress 0..1 from "-progress". On error or cancellation the
     /// partial output is deleted and the exception is rethrown. Returns the final path.
     /// </summary>
-    public static async Task<string> ExtractAsync(string source, string target, double start, double end,
+    public static Task<string> ExtractAsync(string source, string target, double start, double end,
+        IProgress<double>? progress, CancellationToken ct)
+        => RunToFileAsync(BuildArguments(source, target, start, end), target, end - start, progress, ct);
+
+    /// <summary>
+    /// Runs ffmpeg with arguments that write target and waits for it (extract, 1.19.0 also the join).
+    /// Progress 0..1 from "-progress" and the expected length in seconds. On error or cancellation the
+    /// partial output is deleted and the exception is rethrown. Returns the final path.
+    /// </summary>
+    internal static async Task<string> RunToFileAsync(IReadOnlyList<string> arguments, string target, double seconds,
         IProgress<double>? progress, CancellationToken ct)
     {
         var psi = new ProcessStartInfo(ExePath)
@@ -79,9 +88,9 @@ internal static class FfmpegExtractor
             RedirectStandardError = true,
             WorkingDirectory = AppInfo.ExeDirectory,
         };
-        foreach (string arg in BuildArguments(source, target, start, end)) psi.ArgumentList.Add(arg);
+        foreach (string arg in arguments) psi.ArgumentList.Add(arg);
 
-        double length = Math.Max(end - start, 0.001);
+        double length = Math.Max(seconds, 0.001);
         var errors = new List<string>();
         using var process = new Process { StartInfo = psi };
         process.OutputDataReceived += (_, e) =>
@@ -102,7 +111,7 @@ internal static class FfmpegExtractor
         };
 
         // Only a file created by this run may be deleted on failure.
-        if (File.Exists(target)) throw new IOException("A file with the extract's name already exists: " + Path.GetFileName(target));
+        if (File.Exists(target)) throw new IOException("A file with this name already exists: " + Path.GetFileName(target));
         bool started = false;
         try
         {
@@ -129,7 +138,7 @@ internal static class FfmpegExtractor
                 throw new IOException($"ffmpeg ended with code {process.ExitCode}." + (detail.Length > 0 ? Environment.NewLine + detail : ""));
             }
             if (!File.Exists(target) || new FileInfo(target).Length == 0)
-                throw new IOException("ffmpeg did not write the extract (empty or missing file).");
+                throw new IOException("ffmpeg did not write the file (empty or missing).");
             progress?.Report(1);
             return target;
         }
@@ -148,7 +157,7 @@ internal static class FfmpegExtractor
         }
         catch (Exception ex)
         {
-            ErrorLog.Write("extract", "Partial extract not deleted: " + path, ex);
+            ErrorLog.Write("ffmpeg", "Partial output not deleted: " + path, ex);
         }
     }
 }

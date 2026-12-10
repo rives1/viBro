@@ -9,7 +9,7 @@ using ViBro.Util;
 
 namespace ViBro;
 
-/// <summary>Small modal dialogs built in code (delete confirmation, rename, name conflict, transfer progress).</summary>
+/// <summary>Small modal dialogs built in code (delete confirmation, rename, name conflict, transfer progress, join).</summary>
 internal static class DialogStyle
 {
     public static void Apply(Window w, Window owner, string title)
@@ -275,6 +275,90 @@ internal sealed class ProgressDialog : Window
     }
 }
 
+/// <summary>
+/// F8 (1.19.0): confirms the join, showing the videos in the order they will be joined, and asks the
+/// name of the new file (proposed: first video + "+new-yyyyMMdd"; the extension is the first video's).
+/// Enter joins, Esc cancels.
+/// </summary>
+internal sealed class JoinDialog : Window
+{
+    private const int MaxNames = 8;
+    private readonly TextBox _box;
+    private readonly TextBlock _error;
+    private readonly string _extension, _folder;
+
+    public string? ResultName { get; private set; }
+
+    public JoinDialog(Window owner, System.Collections.Generic.IReadOnlyList<string> names, string proposedStem, string extension,
+        string folder, string summary)
+    {
+        DialogStyle.Apply(this, owner, "Join videos");
+        _extension = extension;
+        _folder = folder;
+
+        var panel = new StackPanel { Margin = new Thickness(12) };
+        var list = new System.Text.StringBuilder();
+        for (int i = 0; i < names.Count && i < MaxNames; i++) list.AppendLine($"{i + 1}. {names[i]}");
+        if (names.Count > MaxNames) list.AppendLine($"... and {names.Count - MaxNames} more");
+        panel.Children.Add(new TextBlock
+        {
+            TextWrapping = TextWrapping.Wrap,
+            Text = $"Join these {names.Count} videos into a new file, in this order (the order they were selected), " +
+                   $"without re-encoding:\n\n{list.ToString().TrimEnd()}\n\n{summary}\nThe original files are not changed.",
+        });
+        panel.Children.Add(new TextBlock { Text = "New file name (same folder):", Margin = new Thickness(0, 12, 0, 4) });
+
+        var row = new DockPanel();
+        var ext = new TextBlock { Text = _extension, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 0, 0) };
+        DockPanel.SetDock(ext, Dock.Right);
+        row.Children.Add(ext);
+        _box = new TextBox { Text = proposedStem, Padding = new Thickness(2) };
+        row.Children.Add(_box);
+        panel.Children.Add(row);
+
+        _error = new TextBlock
+        {
+            Foreground = Brushes.Firebrick,
+            TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(0, 8, 0, 0),
+            Visibility = Visibility.Collapsed,
+        };
+        panel.Children.Add(_error);
+
+        var ok = new Button { Content = "Join", IsDefault = true };
+        var cancel = new Button { Content = "Cancel", IsCancel = true };
+        ok.Click += (_, _) => Confirm();
+        panel.Children.Add(DialogStyle.Buttons(ok, cancel));
+        Content = panel;
+
+        Loaded += (_, _) =>
+        {
+            _box.Focus();
+            _box.CaretIndex = _box.Text.Length; // at the end of the proposed name, nothing selected
+        };
+    }
+
+    private void Confirm()
+    {
+        string stem = _box.Text;
+        string? problem = FileOps.ValidateBaseName(stem, _extension);
+        if (problem == null)
+        {
+            string path = Path.Combine(_folder, stem + _extension);
+            if (File.Exists(path) || Directory.Exists(path)) problem = "A file with this name already exists in the folder.";
+        }
+        if (problem != null)
+        {
+            _error.Text = problem;
+            _error.Visibility = Visibility.Visible;
+            _box.Focus();
+            return;
+        }
+        ResultName = stem + _extension;
+        DialogResult = true;
+    }
+}
+
 /// <summary>Ctrl+F2: keyboard and mouse commands in one window. Esc or Enter closes it.</summary>
 internal sealed class CommandsDialog : Window
 {
@@ -309,6 +393,9 @@ internal sealed class CommandsDialog : Window
             (s.Keys.Display(Command.Extract), FfmpegExtractor.IsAvailable
                 ? "Extract the marked part to a new file in the same folder (no re-encoding: starts at the keyframe before I)"
                 : "Extract: not available, " + FfmpegExtractor.ExeName + " not found in the viBro folder"),
+            (s.Keys.Display(Command.Join), FfmpegExtractor.IsAvailable
+                ? "Join the selected videos into a new file, in the order they were selected (same format, no re-encoding; name confirmed first)"
+                : "Join: not available, " + FfmpegExtractor.ExeName + " not found in the viBro folder"),
             (s.Keys.Display(Command.Gallery), FfmpegExtractor.IsAvailable
                 ? $"Gallery of the folder: {s.GalleryPercents.Length} images per video (click a row: load it; click an image: load it at that time; Esc closes)"
                 : "Gallery: not available, " + FfmpegExtractor.ExeName + " not found in the viBro folder"),

@@ -95,6 +95,7 @@ Invio	Apre la cartella selezionata nell’elenco (1.3.0)
 Shift + Invio	Apre il video selezionato con l’applicazione predefinita di Windows; viBro va in pausa (1.3.0)
 I / O	Marker di inizio / fine dell’estratto nella posizione corrente (1.5.0)
 F9	Salva la parte tra I e O in un nuovo file nella stessa cartella, senza ricodifica; richiede ffmpeg.exe accanto a viBro.exe (1.5.0)
+F8	Unisce i video selezionati (almeno due, nell’ordine di selezione) in un nuovo file nella stessa cartella, senza ricodifica e solo con lo stesso formato; nome proposto primo+new-aaaaMMgg, confermabile e modificabile; richiede ffmpeg.exe (1.19.0)
 F10	Galleria dei video della cartella in una finestra separata: per ogni video una riga con 5 immagini alle stesse percentuali della durata (predefinite 10/30/50/70/90 %, [Gallery] in viBro.ini); clic su una riga = seleziona e carica il video, clic su un’immagine = lo carica a quel tempo; richiede ffmpeg.exe (1.6.0)
 F12	Galleria dei video selezionati: per ogni video una striscia compatta con 10 immagini (10 % … 90 % e 99 % della durata, [SelectionGallery] in viBro.ini), senza tempi, nome nel tooltip; stesse funzioni della galleria (1.11.0)
 
@@ -210,6 +211,7 @@ Versione	Obiettivo
 1.16.0	Menu del tasto destro a schermo intero vicino al bordo; formato del video (codec e risoluzione) nelle gallerie (in prova)
 1.17.0	Clic centrale sul video in finestra e a schermo intero: contrassegno di eliminazione, riga rossa e passaggio al prossimo video visibile. Su un video già contrassegnato rimuove il segno e resta sullo stesso video. Il menu del video elimina, previa conferma con conteggio e spazio totale, i video contrassegnati visibili nella cartella corrente (in prova, insieme alla 1.16.0)
 1.18.0	Tasto X (configurabile, [Keys] ToggleMark) per il contrassegno della 1.17.0 (in prova, insieme alla 1.16.0 e alla 1.17.0)
+1.19.0	F8: unione dei video selezionati, nell’ordine di selezione, in un nuovo file senza ricodifica, con verifica del formato e conferma del nome (in prova, insieme alle 1.16.0–1.18.0)
 1.1.0	(confluita nella 1.2.0) Controlli sotto il video, rotella per spostarsi nel video a finestra normale, icona della barra del percorso, cursore all’inizio nella rinomina
 
 

@@ -544,7 +544,7 @@ internal sealed class GalleryRow : INotifyPropertyChanged
 
     private string? _format;
 
-    /// <summary>1.16.0: codec and size of the video ("HEVC 1920×1080"), shown after the name; empty until read.</summary>
+    /// <summary>1.16.0: size and codec of the video, since 1.21.0 "Resolution: 1920x1080 - Codec: HEVC - H.265", shown after the name; empty until read.</summary>
     public string? Format
     {
         get => _format;
@@ -556,7 +556,7 @@ internal sealed class GalleryRow : INotifyPropertyChanged
         }
     }
 
-    /// <summary>1.16.0: tooltip of the compact strips (F12): "name · HEVC 1920×1080 · 15:02".</summary>
+    /// <summary>1.16.0: tooltip of the compact strips (F12): "name · Resolution: 1920x1080 - Codec: HEVC - H.265 · 15:02".</summary>
     public string ToolTipText =>
         string.Join("  ·  ", new[] { Name, Format, Info }.Where(t => !string.IsNullOrEmpty(t)));
 

@@ -1,6 +1,6 @@
 # Piano di prova 1.20.0
 
-Prove delle novità della 1.20.0 (D-090), le prove ancora aperte della [1.19.0](TEST-PLAN-1.19.0.md) (che richiama 1.18.0, 1.17.0 e 1.16.0), e la regressione completa di [TEST-REGRESSION.md](TEST-REGRESSION.md). Il piano passa alla versione successiva finché tutte le prove non sono confermate.
+Prove delle novità della 1.20.0 (D-090), le prove ancora aperte della [1.19.0](TEST-PLAN-1.19.0.md) (che richiama 1.18.0, 1.17.0 e 1.16.0), e la regressione completa di [TEST-REGRESSION.md](TEST-REGRESSION.md). Il piano passa alla versione successiva finché tutte le prove non sono confermate: ora le richiama il [piano 1.21.0](TEST-PLAN-1.21.0.md).
 
 Compilare con `build.cmd`. Nel titolo deve comparire `viBro 1.20.0 (…)`.
 

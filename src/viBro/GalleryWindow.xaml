@@ -32,9 +32,10 @@
                             <TextBlock DockPanel.Dock="Right" Text="{Binding Info}" Opacity="0.7" Margin="12,0,0,0"
                                        Typography.NumeralAlignment="Tabular" />
                             <!-- 1.16.0: the format right after the name; a long name is shortened, the format stays
-                                 (a left-aligned DockPanel is only as wide as its content, at most the space left). -->
+                                 (a left-aligned DockPanel is only as wide as its content, at most the space left).
+                                 1.21.0: "name - Resolution: 1280x720 - Codec: H264 - MPEG-4 AVC" (no " - " while unread). -->
                             <DockPanel HorizontalAlignment="Left">
-                                <TextBlock DockPanel.Dock="Right" Text="{Binding Format}" Opacity="0.6" Margin="10,0,0,0" />
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding Format, StringFormat='{} - {0}'}" Opacity="0.6" />
                                 <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                             </DockPanel>
                         </DockPanel>

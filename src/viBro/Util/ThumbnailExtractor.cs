@@ -12,7 +12,7 @@ namespace ViBro.Util;
 
 /// <summary>
 /// Duration and start time of a file, as ffmpeg reports them; 1.16.0: the format of its first video
-/// stream ("HEVC 1920×1080", as in the main window's status bar), null if ffmpeg shows none.
+/// stream (since 1.21.0 "Resolution: 1920x1080 - Codec: HEVC - H.265"), null if ffmpeg shows none.
 /// </summary>
 internal sealed record ProbeResult(double Duration, double Start, string? Format = null);
 
@@ -64,8 +64,9 @@ internal static class ThumbnailExtractor
     }
 
     /// <summary>
-    /// 1.16.0: codec and size of the first video stream that is not a cover picture, e.g. "HEVC 1920×1080"
-    /// (codec name in capitals, as the main window shows mpv's); the codec alone if no size is given.
+    /// Size and codec of the first video stream that is not a cover picture (1.16.0), written since 1.21.0 as
+    /// "Resolution: 1280x720 - Codec: H264 - MPEG-4 AVC": ffmpeg's codec name in capitals, then a common name
+    /// when the codec is in <see cref="CodecNames"/>. Without a size, the codec alone.
     /// </summary>
     public static string? ParseFormat(string stderr)
     {
@@ -73,12 +74,41 @@ internal static class ThumbnailExtractor
         {
             string rest = m.Groups[2].Value;
             if (rest.Contains("(attached pic)", StringComparison.Ordinal)) continue; // cover art in MP4 / MKV
-            string codec = m.Groups[1].Value.ToUpperInvariant();
+            string id = m.Groups[1].Value;
+            string codec = "Codec: " + id.ToUpperInvariant()
+                + (CodecNames.TryGetValue(id, out var name) ? " - " + name : "");
             var size = SizeRx.Match(rest);
-            return size.Success ? $"{codec} {size.Groups[1].Value}×{size.Groups[2].Value}" : codec;
+            return size.Success ? $"Resolution: {size.Groups[1].Value}x{size.Groups[2].Value} - {codec}" : codec;
         }
         return null;
     }
+
+    /// <summary>1.21.0: common names of the usual video codecs, by ffmpeg's codec name (the banner has only that).</summary>
+    private static readonly Dictionary<string, string> CodecNames = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["h264"] = "MPEG-4 AVC",
+        ["hevc"] = "H.265",
+        ["av1"] = "AOMedia Video 1",
+        ["vp9"] = "Google VP9",
+        ["vp8"] = "Google VP8",
+        ["mpeg4"] = "MPEG-4 Part 2",
+        ["mpeg2video"] = "MPEG-2",
+        ["mpeg1video"] = "MPEG-1",
+        ["h263"] = "H.263",
+        ["vc1"] = "SMPTE VC-1",
+        ["wmv3"] = "Windows Media Video 9",
+        ["wmv2"] = "Windows Media Video 8",
+        ["wmv1"] = "Windows Media Video 7",
+        ["msmpeg4v3"] = "MS MPEG-4 v3",
+        ["msmpeg4v2"] = "MS MPEG-4 v2",
+        ["prores"] = "Apple ProRes",
+        ["dnxhd"] = "Avid DNxHD",
+        ["mjpeg"] = "Motion JPEG",
+        ["theora"] = "Theora",
+        ["flv1"] = "Sorenson H.263",
+        ["rv40"] = "RealVideo 4",
+        ["vvc"] = "H.266",
+    };
 
     /// <summary>First "pts_time:" of the showinfo filter; null if absent.</summary>
     public static double? ParseFrameTime(string stderr)

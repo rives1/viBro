@@ -212,7 +212,8 @@ Versione	Obiettivo
 1.17.0	Clic centrale sul video in finestra e a schermo intero: contrassegno di eliminazione, riga rossa e passaggio al prossimo video visibile. Su un video già contrassegnato rimuove il segno e resta sullo stesso video. Il menu del video elimina, previa conferma con conteggio e spazio totale, i video contrassegnati visibili nella cartella corrente (in prova, insieme alla 1.16.0)
 1.18.0	Tasto X (configurabile, [Keys] ToggleMark) per il contrassegno della 1.17.0 (in prova, insieme alla 1.16.0 e alla 1.17.0)
 1.19.0	F8: unione dei video selezionati, nell’ordine di selezione, in un nuovo file senza ricodifica, con verifica del formato e conferma del nome (in prova, insieme alle 1.16.0–1.18.0)
-1.20.0	Font e dimensione dell’elenco dei file e dell’albero delle cartelle, scelti con un pulsante accanto a Theme ([Appearance] ListFont / ListFontSize) (in prova, insieme alle 1.16.0–1.19.0)
+1.20.0	Font e dimensione dell’elenco dei file e dell’albero delle cartelle, scelti con un pulsante accanto a Theme ([Appearance] ListFont / ListFontSize) (in prova, insieme alle 1.16.0–1.19.0 e 1.21.0)
+1.21.0	Galleria F10: risoluzione e codec accanto al nome (nome - Resolution: 1280x720 - Codec: H264 - MPEG-4 AVC), stesso testo nel tooltip di F12 (in prova, insieme alle 1.16.0–1.20.0)
 1.1.0	(confluita nella 1.2.0) Controlli sotto il video, rotella per spostarsi nel video a finestra normale, icona della barra del percorso, cursore all’inizio nella rinomina
 
 

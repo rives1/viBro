@@ -483,3 +483,12 @@ L'utente ha confermato tutte le prove di `TEST-PLAN-1.15.0.md` (che comprende la
 - **Verifica (2026-12-10):** compilazione senza avvisi; avvio dell'EXE di prova con `ListFont=Consolas`, `ListFontSize=16`: albero, elenco e intestazioni in Consolas 16, pulsante visibile. Finestra di scelta e anteprima dal vivo da provare con `docs/TEST-PLAN-1.20.0.md`.
 - La chiusura delle 1.16.0–1.19.0 avverrà insieme alla 1.20.0 (D-091, solo tag `v1.20.0`).
 - Versione 1.20.0 (nuova funzione compatibile = MINOR).
+
+## D-091 — Contenuto della 1.21.0 (2026-12-11, richiesta dell'utente): dati tecnici nella galleria F10
+- **Richiesta:** nella galleria F10, accanto al nome del file, ` - ` e alcuni dati tecnici: risoluzione e codec video, come `video1.mp4 - Resolution: 1280x720 - Codec: H264 - MPEG-4 AVC`.
+- **Scelta:** il formato breve della 1.16.0 (`HEVC 1920×1080`, D-086) è **sostituito** dal testo richiesto, nella stessa posizione: il nome lungo si accorcia, i dati restano visibili. Nessuna lettura in più: i dati vengono dalla stessa riga `Stream … Video:` del banner di ffmpeg già letta per la durata (`ThumbnailExtractor.ParseFormat`). Il ` - ` compare solo quando i dati sono stati letti (`StringFormat` del binding, nullo = niente).
+- **Codec:** il banner di ffmpeg dà solo il nome breve (`h264`), non quello lungo; il nome comune viene da una tabella di 22 codec (`CodecNames`: h264 → MPEG-4 AVC, hevc → H.265, av1, vp9, vp8, mpeg4, mpeg2video, wmv, vc1, prores, dnxhd, mjpeg …). Per un codec non in tabella resta `Codec: NOME`. Risoluzione con la `x` semplice, come nell'esempio dell'utente (la barra di stato della finestra principale resta `HEVC 1280×720`).
+- **F12:** il tooltip delle strisce usa lo stesso testo (`nome · Resolution: … - Codec: … · durata`).
+- **Prova (2026-12-11, PC dell'utente, ffmpeg 9.0.2):** `ProbeAsync` su video generati: H.264 → `Resolution: 640x360 - Codec: H264 - MPEG-4 AVC`, HEVC (MKV) → `HEVC - H.265`, MPEG-4 (AVI) → `MPEG4 - MPEG-4 Part 2`, VP9 (WebM) → `VP9 - Google VP9`; flusso senza dimensione → `Codec: FOO`. Compilazione del progetto WPF senza avvisi; finestra da provare con `docs/TEST-PLAN-1.21.0.md`.
+- La chiusura delle 1.16.0–1.20.0, prevista come D-091, avverrà insieme alla 1.21.0 (D-092, solo tag `v1.21.0`).
+- Versione 1.21.0 (cambiamento compatibile di una funzione = MINOR, come le versioni precedenti di questa serie).

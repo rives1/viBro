@@ -9,6 +9,8 @@ if errorlevel 1 goto failed
 echo.
 echo Build OK: artifacts\publish\viBro.exe
 pause
+git push --follow-tags
+
 exit /b 0
 :failed
 echo.

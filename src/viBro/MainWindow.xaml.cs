@@ -82,6 +82,7 @@ public partial class MainWindow : Window
         InitListFont(); // 1.20.0, before the item styles that use it
         ApplyItemStyles();
         PathIcon.Source = TreeIcons.Folder; // decorative, as in the tree
+        ApplyKeyTooltips(); // 1.21.0
         SliderDrag.Enable(TimeSlider);
         SliderDrag.Enable(VolumeSlider);
         StatusPanel.SetResourceReference(BackgroundProperty, ThemeManager.PanelKey);

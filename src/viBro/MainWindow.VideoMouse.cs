@@ -7,6 +7,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Threading;
+using ViBro.Settings;
 using ViBro.Util;
 
 namespace ViBro;
@@ -287,13 +288,13 @@ public partial class MainWindow
         // fullscreen band would hide the pointer after 2 s with the menu still open.
         menu.Opened += (_, _) => _openFileMenus++;
         menu.Closed += (_, _) => _openFileMenus = Math.Max(0, _openFileMenus - 1);
-        menu.Items.Add(CreateMenuItem("Delete" + files, "Del / R", canAct, () => runner(() => DeleteSelected(fromVideoMenu: true))));
-        menu.Items.Add(CreateMenuItem("Move" + files + "...", "W", canAct, () => runner(() => MoveSelected(useLastDestination: false))));
-        AddLastDestinationItem(menu, "Move" + files + " to ", _settings.LastMoveDestination, "Shift+W", canAct,
+        menu.Items.Add(CreateMenuItem("Delete" + files, _settings.Keys.Gesture(Command.Delete), canAct, () => runner(() => DeleteSelected(fromVideoMenu: true))));
+        menu.Items.Add(CreateMenuItem("Move" + files + "...", _settings.Keys.Gesture(Command.Move), canAct, () => runner(() => MoveSelected(useLastDestination: false))));
+        AddLastDestinationItem(menu, "Move" + files + " to ", _settings.LastMoveDestination, _settings.Keys.Gesture(Command.MoveToLast), canAct,
             () => runner(() => MoveSelected(useLastDestination: true)));
         menu.Items.Add(new Separator());
-        menu.Items.Add(CreateMenuItem("Copy" + files + "...", "C", canAct, () => runner(() => CopySelected(useLastDestination: false))));
-        AddLastDestinationItem(menu, "Copy" + files + " to ", _settings.LastCopyDestination, "Shift+C", canAct,
+        menu.Items.Add(CreateMenuItem("Copy" + files + "...", _settings.Keys.Gesture(Command.Copy), canAct, () => runner(() => CopySelected(useLastDestination: false))));
+        AddLastDestinationItem(menu, "Copy" + files + " to ", _settings.LastCopyDestination, _settings.Keys.Gesture(Command.CopyToLast), canAct,
             () => runner(() => CopySelected(useLastDestination: true)));
         return menu;
     }

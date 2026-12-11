@@ -9,6 +9,9 @@ Richiesta dell'utente del 2026-12-11.
 ### Modificato
 - **Dati tecnici nella galleria F10:** accanto al nome del file compaiono risoluzione e codec nel formato `video1.mp4 - Resolution: 1280x720 - Codec: H264 - MPEG-4 AVC` (prima `HEVC 1920×1080`, dalla 1.16.0). Il codec è il nome di ffmpeg in maiuscolo seguito dal nome comune per i codec più diffusi (H264 - MPEG-4 AVC, HEVC - H.265, AV1, VP9, MPEG-4 Part 2, ProRes …); per gli altri resta solo il nome di ffmpeg. Lo stesso testo compare nel tooltip delle strisce di F12.
 
+### Corretto
+- **Tasti nei menu e nei tooltip:** il menu del tasto destro (video e gallerie) e i tooltip di *Play*, *Mute* e della barra del percorso mostravano tasti scritti nel codice (`Del / R`, `W`, `Shift+W`, `C`, `Shift+C`, `Space`, `M`, `Ctrl+L`, `Backspace`): con tasti cambiati in `[Keys]` di `viBro.ini` indicavano tasti sbagliati. Ora mostrano i tasti in uso; un comando senza tasti (`none`) non ne mostra. Tolti i tooltip `I` / `O` dei marker sulla barra temporale, che non potevano comparire (i marker non ricevono il mouse).
+
 ## [1.20.0] - non rilasciata
 
 Richiesta dell'utente del 2026-12-10.

@@ -13,6 +13,10 @@ Compilare con `build.cmd`. Nel titolo deve comparire `viBro 1.21.0 (…)`.
 - [ ] F12: il tooltip di una striscia mostra `nome · Resolution: … - Codec: … · durata`.
 - [ ] Un file non leggibile: la riga mostra l'errore come prima, senza dati tecnici.
 
+## Tasti nei menu e nei tooltip
+- [ ] Con i tasti predefiniti: tasto destro sul video → *Delete* `Del / R`, *Move...* `W`, *Move to …* `Shift+W`, *Copy...* `C`, *Copy to …* `Shift+C`; lo stesso nel menu delle gallerie. Tooltip: *Play (Space, or click on the video)* / *Pause (…)*, *Mute (M)* / *Unmute (M)*, barra del percorso *… (or Ctrl+L) … Backspace: parent folder.*
+- [ ] In `viBro.ini` `[Keys]` con viBro chiuso: `Delete=K`, `Move=Ctrl+M`, `PlayPause=P`, `Mute=none`, `FocusPath=Ctrl+G`. Riaprire: il menu mostra `K` e `Ctrl+M`, i tooltip *Play (P, or click on the video)*, *Mute* senza tasto, *(or Ctrl+G)*; Ctrl+F2 mostra gli stessi tasti. Poi rimettere i valori predefiniti.
+
 ## Versioni precedenti e regressione
 - [ ] Tutte le prove di [TEST-PLAN-1.20.0.md](TEST-PLAN-1.20.0.md), comprese quelle di 1.19.0, 1.18.0, 1.17.0 e 1.16.0 che richiama (in 1.16.0 il formato atteso è ora quello della 1.21.0).
 - [ ] Tutte le prove di [TEST-REGRESSION.md](TEST-REGRESSION.md).

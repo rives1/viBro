@@ -145,7 +145,17 @@ internal sealed class KeyBindings
     public string Display(Command c)
     {
         var list = _byCommand.TryGetValue(c, out var l) ? l : new List<KeyChord>();
-        return list.Count == 0 ? "(no key)" : string.Join(" or ", list.Select(DisplayChord));
+        return list.Count == 0 ? "(no key)" : string.Join(" or ", list.Select(k => DisplayChord(k, " + ")));
+    }
+
+    /// <summary>
+    /// 1.21.0: compact text for menus and tooltips: "Del / R", "Shift+W"; empty when the command has no key.
+    /// Menus and tooltips use this instead of fixed text, so they follow [Keys].
+    /// </summary>
+    public string Gesture(Command c)
+    {
+        var list = _byCommand.TryGetValue(c, out var l) ? l : new List<KeyChord>();
+        return string.Join(" / ", list.Select(k => DisplayChord(k, "+")));
     }
 
     /// <summary>"← / →" for a pair of commands (back / forward, previous / next).</summary>
@@ -230,7 +240,7 @@ internal sealed class KeyBindings
 
     public static string Format(KeyChord c) => ModifierPrefix(c.Modifiers, "+") + KeyName(c.Key);
 
-    private static string DisplayChord(KeyChord c)
+    private static string DisplayChord(KeyChord c, string sep)
     {
         string key = c.Key switch
         {
@@ -239,6 +249,6 @@ internal sealed class KeyBindings
             Key.OemPlus => "+", Key.OemMinus => "-", Key.Add => "Num +", Key.Subtract => "Num -", Key.Back => "Backspace",
             _ => KeyName(c.Key),
         };
-        return ModifierPrefix(c.Modifiers, " + ") + key;
+        return ModifierPrefix(c.Modifiers, sep) + key;
     }
 }

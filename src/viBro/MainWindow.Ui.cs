@@ -1,6 +1,7 @@
 using System;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using ViBro.Settings;
 using ViBro.Util;
 
 namespace ViBro;
@@ -33,6 +34,19 @@ public partial class MainWindow
         UpdateVideoPlaceholder();
     }
 
+    /// <summary>
+    /// 1.21.0: tooltips that name a key take it from [Keys] (they were fixed text, wrong after a change in
+    /// viBro.ini). Play / Mute follow the state in UpdateTransportIcons.
+    /// </summary>
+    private void ApplyKeyTooltips()
+    {
+        var k = _settings.Keys;
+        string path = k.Gesture(Command.FocusPath), parent = k.Gesture(Command.ParentFolder);
+        CrumbBar.ToolTip = "Click a folder to open it; click the empty part" + (path.Length > 0 ? $" (or {path})" : "") +
+                           " to type a path." + (parent.Length > 0 ? $" {parent}: parent folder." : "");
+        UpdateTransportIcons(paused: true, muted: false); // the state shown before a video is loaded
+    }
+
     /// <summary>Glyphs and tooltips follow the player state; updated only when it changes.</summary>
     private void UpdateTransportIcons(bool paused, bool muted)
     {
@@ -40,13 +54,15 @@ public partial class MainWindow
         {
             _shownPaused = paused;
             PlayButton.Content = paused ? PlayGlyph : PauseGlyph;
-            PlayButton.ToolTip = (paused ? "Play" : "Pause") + " (Space, or click on the video)";
+            string key = _settings.Keys.Gesture(Command.PlayPause); // 1.21.0: the key of [Keys], not a fixed one
+            PlayButton.ToolTip = (paused ? "Play" : "Pause") + (key.Length > 0 ? $" ({key}, or click on the video)" : " (click on the video)");
         }
         if (_shownMuted != muted)
         {
             _shownMuted = muted;
             MuteButton.Content = muted ? MuteGlyph : VolumeGlyph;
-            MuteButton.ToolTip = (muted ? "Unmute" : "Mute") + " (M)";
+            string key = _settings.Keys.Gesture(Command.Mute);
+            MuteButton.ToolTip = (muted ? "Unmute" : "Mute") + (key.Length > 0 ? $" ({key})" : "");
         }
     }
 

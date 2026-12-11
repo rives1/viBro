@@ -39,7 +39,7 @@ Lista unica delle funzioni da riprovare prima di ogni rilascio (dalla 1.12.0, D-
 
 ## Tastiera e comandi
 - [ ] Ctrl+F2 mostra tutti i comandi con i tasti in uso; Ctrl+W chiude viBro (anche nella barra del percorso).
-- [ ] Un tasto cambiato in `[Keys]` funziona e il vecchio no.
+- [ ] Un tasto cambiato in `[Keys]` funziona e il vecchio no; Ctrl+F2, il menu del tasto destro e i tooltip (Play, Mute, barra del percorso) mostrano il tasto nuovo (1.21.0).
 
 ## Barra di stato e diagnostica
 - [ ] Barra di stato: riepilogo a sinistra, messaggi al centro (errori arancio, esiti verdi, fermi 6 s; clic = ultimi 20), formato del video a destra.

@@ -31,8 +31,7 @@
                  an editable path, as in File Explorer. -->
             <Grid>
                 <Border x:Name="CrumbBar" BorderThickness="1" CornerRadius="4" BorderBrush="#40808080" Background="Transparent"
-                        MinHeight="30" Padding="2,0" Cursor="IBeam" PreviewMouseLeftButtonUp="CrumbBar_PreviewMouseLeftButtonUp"
-                        ToolTip="Click a folder to open it; click the empty part (or Ctrl+L) to type a path. Backspace: parent folder.">
+                        MinHeight="30" Padding="2,0" Cursor="IBeam" PreviewMouseLeftButtonUp="CrumbBar_PreviewMouseLeftButtonUp">
                     <ScrollViewer x:Name="CrumbScroll" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
                                   Focusable="False" VerticalAlignment="Center">
                         <StackPanel x:Name="CrumbPanel" Orientation="Horizontal" />
@@ -125,12 +124,10 @@
                     <Border x:Name="TransportBar" DockPanel.Dock="Bottom" Padding="4" MouseMove="TransportBar_MouseMove">
                         <DockPanel>
                             <Button x:Name="PlayButton" DockPanel.Dock="Left" Width="40" Content="&#xE768;" Focusable="False"
-                                    FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Padding="0,4" Click="PlayButton_Click"
-                                    ToolTip="Play (Space, or click on the video)" />
+                                    FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Padding="0,4" Click="PlayButton_Click" />
                             <StackPanel x:Name="AudioControls" DockPanel.Dock="Right" Orientation="Horizontal">
                                 <Button x:Name="MuteButton" Width="40" Content="&#xE767;" Focusable="False"
-                                        FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Padding="0,4" Margin="8,0,6,0" Click="MuteButton_Click"
-                                        ToolTip="Mute (M)" />
+                                        FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Padding="0,4" Margin="8,0,6,0" Click="MuteButton_Click" />
                                 <Slider x:Name="VolumeSlider" Width="110" Minimum="0" Maximum="100" Value="100"
                                         Focusable="False" VerticalAlignment="Center" IsMoveToPointEnabled="True"
                                         ValueChanged="VolumeSlider_ValueChanged" />
@@ -152,8 +149,8 @@
                                     <!-- Extract markers I / O and the part between them (1.5.0); never takes the mouse. -->
                                     <Canvas x:Name="MarkerCanvas" IsHitTestVisible="False" ClipToBounds="False">
                                         <Rectangle x:Name="MarkRange" Height="4" Fill="#FFD000" Opacity="0.55" Visibility="Collapsed" />
-                                        <Rectangle x:Name="MarkInLine" Width="3" Fill="#2EBD59" Visibility="Collapsed" ToolTip="I" />
-                                        <Rectangle x:Name="MarkOutLine" Width="3" Fill="#E5484D" Visibility="Collapsed" ToolTip="O" />
+                                        <Rectangle x:Name="MarkInLine" Width="3" Fill="#2EBD59" Visibility="Collapsed" />
+                                        <Rectangle x:Name="MarkOutLine" Width="3" Fill="#E5484D" Visibility="Collapsed" />
                                     </Canvas>
                                 </Grid>
                             </DockPanel>

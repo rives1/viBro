@@ -4,7 +4,7 @@ viBro is a desktop application for Windows 11 x64 to browse folders of videos, v
 
 Technology: C#/WPF (.NET 10) for the interface, [libmpv](https://mpv.io) for decoding and playback. The program ships as a single portable `viBro.exe`.
 
-> **Status: 1.21.0 in test** (resolution and codec in the F10 gallery; with 1.16.0–1.20.0, also in test). Latest release: **1.15.0**. See [SPEC.md](SPEC.md) for the version history in Italian.
+> **Status: 1.22.0 in test** (file list columns fit the window, list back on the watched video after fullscreen, middle click on the timeline; with 1.16.0–1.21.0, also in test). Latest release: **1.15.0**. See [SPEC.md](SPEC.md) for the version history in Italian.
 >
 > Italian version of this file: [README.it.md](README.it.md).
 
@@ -35,6 +35,7 @@ Technology: C#/WPF (.NET 10) for the interface, [libmpv](https://mpv.io) for dec
   - with no video loaded the video area shows a short guide (`Select a video · F10 gallery · Ctrl+F2 commands`);
   - galleries: the row of the loaded video has a border in the accent colour and follows D / E; F10 times inside the images; each gallery reopens where and as large as it was;
   - one time format everywhere: `1:20`, `15:02`, `1:02:15`.
+- **File list columns** (1.22.0): *Size* and *Date modified* are as wide as their longest text and sit against the right edge; *Name* takes the rest and follows the window. They can still be dragged until viBro restarts (a new folder, F5 or another font fit them again). Leaving fullscreen, the video you were watching becomes the first row of the list. A middle click on the timeline does what it does on the video (mark / unmark for deletion).
 - **Fades** (1.14.0): the galleries fade in when they open and out when they close (200 ms; the window frame stays native); the border of the loaded video moves between gallery rows with a short fade; rows of deleted, moved or vanished files fade out of the list, new rows (F5, extract) fade in. Video loading never waits for them, and with Windows *Animation effects* off (Settings › Accessibility › Visual effects) nothing is animated.
 - **Filter** (1.15.0): a box above the file list (Ctrl+F). Words separated by spaces, all required: `4K` (name contains, case-insensitive), `.mp4` (extension; several are alternatives), `>1000`, `>1G`, `<500M` (size; a bare number is in MB, units K, M, G, T in multiples of 1024 like the Size column). The list follows 200 ms after the last key, in memory; the matched parts are highlighted. Enter or Down go to the list, Esc clears. Folders and `..` always stay. With a filter, D / E, the wheel, the video loaded after delete / move, Ctrl+A and the F10 gallery use the visible videos only, and hidden rows leave the selection: delete, move and copy never touch a file you cannot see. Another folder opens with an empty filter; F5 keeps it.
 - **Multiple selection** (1.7.0): Ctrl + click adds or removes a file, Shift + click selects a range, Ctrl+A selects all the videos. Delete, move and copy act on all the selected videos: one confirmation, one destination, one progress window; name conflicts are asked file by file, with "do the same for the next conflicts" and *Skip*. The video area loads the file just clicked. Rename (F2), Shift+Enter and the extract (I / O / F9) need a single selected video. The arrow keys keep seeking, so the selection is made with the mouse.

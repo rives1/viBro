@@ -214,6 +214,7 @@ Versione	Obiettivo
 1.19.0	F8: unione dei video selezionati, nell’ordine di selezione, in un nuovo file senza ricodifica, con verifica del formato e conferma del nome (in prova, insieme alle 1.16.0–1.18.0)
 1.20.0	Font e dimensione dell’elenco dei file e dell’albero delle cartelle, scelti con un pulsante accanto a Theme ([Appearance] ListFont / ListFontSize) (in prova, insieme alle 1.16.0–1.19.0 e 1.21.0)
 1.21.0	Galleria F10: risoluzione e codec accanto al nome (nome - Resolution: 1280x720 - Codec: H264 - MPEG-4 AVC), stesso testo nel tooltip di F12 (in prova, insieme alle 1.16.0–1.20.0)
+1.22.0	Colonne Size e Date larghe quanto il testo contro il bordo destro, Name che segue la finestra; uscendo dallo schermo intero il video caricato in cima all'elenco; clic centrale sulla barra temporale come sul video (in prova, insieme alle 1.16.0–1.21.0)
 1.1.0	(confluita nella 1.2.0) Controlli sotto il video, rotella per spostarsi nel video a finestra normale, icona della barra del percorso, cursore all’inizio nella rinomina
 
 

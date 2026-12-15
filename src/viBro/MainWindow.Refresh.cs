@@ -93,6 +93,7 @@ public partial class MainWindow
         foreach (var item in gone)
             if (item.IsVideo) _markedForDeletion.Remove(item.FullPath);
         SetItems(merged, keepSelection: true); // sorted with the current column; the selection is kept
+        AutoSizeColumns(); // 1.22.0
         ClearFadedRows(faded);
         if (scroller != null)
         {

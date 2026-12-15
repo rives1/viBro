@@ -81,6 +81,7 @@ public partial class MainWindow : Window
         ThemeManager.AttachWindow(this);
         InitListFont(); // 1.20.0, before the item styles that use it
         ApplyItemStyles();
+        InitColumns(); // 1.22.0: Size and Date fit their text, Name fills the rest
         PathIcon.Source = TreeIcons.Folder; // decorative, as in the tree
         ApplyKeyTooltips(); // 1.21.0
         SliderDrag.Enable(TimeSlider);
@@ -271,9 +272,7 @@ public partial class MainWindow : Window
 
         TreeColumn.Width = new GridLength(Math.Max(TreeColumn.MinWidth, s.TreeWidth));
         ListRow.Height = new GridLength(Math.Max(ListRow.MinHeight, s.ListHeight));
-        NameColumn.Width = s.NameColumnWidth;
-        SizeColumn.Width = s.SizeColumnWidth;
-        DateColumn.Width = s.DateColumnWidth;
+        // 1.22.0: the column widths are no longer restored (Size and Date fit their text, Name fills the rest).
         _updatingVolume = true;
         VolumeSlider.Value = s.Volume;
         _updatingVolume = false;
@@ -305,9 +304,6 @@ public partial class MainWindow : Window
 
         if (TreeColumn.ActualWidth > 0) s.TreeWidth = TreeColumn.ActualWidth;
         if (ListRow.ActualHeight > 0) s.ListHeight = ListRow.ActualHeight;
-        if (!double.IsNaN(NameColumn.Width)) s.NameColumnWidth = NameColumn.Width;
-        if (!double.IsNaN(SizeColumn.Width)) s.SizeColumnWidth = SizeColumn.Width;
-        if (!double.IsNaN(DateColumn.Width)) s.DateColumnWidth = DateColumn.Width;
         s.SortColumn = _sortColumn;
         s.SortDescending = _sortDescending;
 
@@ -361,6 +357,7 @@ public partial class MainWindow : Window
             foreach (var item in items)
                 item.IsMarkedForDeletion = item.IsVideo && _markedForDeletion.Contains(item.FullPath);
             SetItems(items, keepSelection: false);
+            AutoSizeColumns(); // 1.22.0
             int videos = 0, folders = 0;
             foreach (var it in items)
             {
@@ -1008,6 +1005,7 @@ public partial class MainWindow : Window
         TreeColumn.MinWidth = _savedTreeMinWidth;
         SetChromeVisibility(Visibility.Visible);
         SetTransportFullscreen(false);
+        ScrollCurrentToTop(); // 1.22.0: the video watched in fullscreen is the first row of the list
     }
 
     // The transport bar is docked below the video (above the file list in the normal window).

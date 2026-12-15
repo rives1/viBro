@@ -50,6 +50,7 @@ public partial class MainWindow
         _settings.ListFontSize = size;
         ApplyListFontToLists(family, size);
         ApplyItemStyles(); // the item styles carry the font too
+        Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, AutoSizeColumns); // 1.22.0: wider or narrower text
     }
 
     private void FontButton_Click(object sender, RoutedEventArgs e)

@@ -145,7 +145,8 @@
                                 <Grid Margin="10,0,0,0" VerticalAlignment="Center">
                                     <Slider x:Name="TimeSlider" Minimum="0" Maximum="1" Focusable="False" IsMoveToPointEnabled="True"
                                             ValueChanged="TimeSlider_ValueChanged" SizeChanged="TimeSlider_SizeChanged"
-                                            MouseMove="TimeSlider_MouseMove" MouseLeave="TimeSlider_MouseLeave" />
+                                            MouseMove="TimeSlider_MouseMove" MouseLeave="TimeSlider_MouseLeave"
+                                            PreviewMouseDown="TimeSlider_PreviewMouseDown" />
                                     <!-- Extract markers I / O and the part between them (1.5.0); never takes the mouse. -->
                                     <Canvas x:Name="MarkerCanvas" IsHitTestVisible="False" ClipToBounds="False">
                                         <Rectangle x:Name="MarkRange" Height="4" Fill="#FFD000" Opacity="0.55" Visibility="Collapsed" />

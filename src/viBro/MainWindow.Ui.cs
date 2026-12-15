@@ -99,4 +99,15 @@ public partial class MainWindow
     }
 
     private void TimeSlider_MouseLeave(object sender, MouseEventArgs e) => TimeHoverPopup.IsOpen = false;
+
+    /// <summary>
+    /// 1.22.0: the middle click on the timeline (also the fullscreen band) does what it does on the video
+    /// (1.17.0): marks the loaded video for deletion and loads the next one, or unmarks it.
+    /// </summary>
+    private void TimeSlider_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ChangedButton != MouseButton.Middle) return;
+        e.Handled = true; // the slider does not move
+        ToggleCurrentDeleteMark();
+    }
 }

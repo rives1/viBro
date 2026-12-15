@@ -2,6 +2,17 @@
 
 Formato basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/); il progetto usa il [Semantic Versioning](https://semver.org/lang/it/).
 
+## [1.22.0] - non rilasciata
+
+Richieste dell'utente del 2026-12-15.
+
+### Modificato
+- **Colonne dell'elenco:** *Size* e *Date modified* sono larghe quanto il loro testo più lungo (tutte le righe della cartella, non solo quelle a schermo) e stanno contro il bordo destro; *Name* occupa il resto e si allarga o si restringe con la finestra, senza barra di scorrimento orizzontale. Le colonne si possono ancora trascinare fino al riavvio; cambiando cartella, con F5 o cambiando il font *Size* e *Date* tornano automatiche. Le larghezze salvate in `viBro.ini` non vengono più usate.
+
+### Aggiunto
+- **Uscita dallo schermo intero:** il video che si stava guardando diventa la prima riga visibile dell'elenco (il più in alto possibile se l'elenco è corto).
+- **Clic centrale sulla barra temporale** (anche nella fascia a schermo intero): come il clic centrale sul video, contrassegna il video caricato e passa al successivo, o toglie il contrassegno.
+
 ## [1.21.0] - non rilasciata
 
 Richiesta dell'utente del 2026-12-11.

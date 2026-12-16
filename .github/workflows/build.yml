@@ -92,4 +92,9 @@ jobs:
             latest=false
             if [ "$TAG" = "$highest" ]; then latest=true; fi
             gh release create "$TAG" --verify-tag --title "viBro ${TAG#v}" --notes-file notes.md --latest="$latest"
+            # Creating a release via the API marks it Latest by default, even with --latest=false:
+            # if this tag is not the highest version, put the Latest marker back on the highest one.
+            if [ "$latest" = false ]; then
+              gh release edit "$highest" --latest
+            fi
           fi
